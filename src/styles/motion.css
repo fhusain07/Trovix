@@ -106,8 +106,8 @@
   }
 
   .action, .header-cta {
-    transition: background 200ms ease, border-color 200ms ease, color 200ms ease,
-      transform 250ms var(--motion-ease), box-shadow 250ms ease;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease,
+      transform 180ms var(--motion-ease), box-shadow 180ms ease;
   }
   .action > svg, .text-link > svg, .header-cta > svg,
   .card-link > svg, .mobile-navigation a > svg {
@@ -147,7 +147,6 @@
   @media (hover: hover) and (pointer: fine) {
     .action:hover, .header-cta:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px hsl(var(--shadow-color) / 0.12);
     }
     .action:hover > svg, .header-cta:hover > svg { transform: translate(2px, -2px); }
     .text-link:hover > svg, .card-link:hover > svg,

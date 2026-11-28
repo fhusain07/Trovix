@@ -75,6 +75,15 @@
     --agency-hover: hsl(var(--hover));
     --agency-header: hsl(var(--background) / 0.96);
     --agency-error: hsl(var(--destructive));
+    --action-gold-start: color-mix(in srgb, hsl(var(--brand-gold-light)) 75%, hsl(var(--brand-surface)));
+    --action-gold-end: color-mix(in srgb, hsl(var(--brand-gold)) 60%, hsl(var(--brand-gold-dark)));
+    --action-gold-hover-end: color-mix(in srgb, hsl(var(--brand-gold)) 45%, hsl(var(--brand-gold-dark)));
+    --action-gradient: linear-gradient(135deg, var(--action-gold-start) 0%, hsl(var(--brand-gold)) 45%, var(--action-gold-end) 100%);
+    --action-gradient-hover: linear-gradient(135deg, hsl(var(--brand-gold-light)) 0%, hsl(var(--brand-gold)) 45%, var(--action-gold-hover-end) 100%);
+    --action-on-gold: hsl(var(--brand-text-ink));
+    --action-highlight: inset 0 1.5px 1px hsl(var(--brand-surface) / 0.6);
+    --action-shadow: var(--action-highlight), inset 0 -1px 0 hsl(var(--brand-gold-dark) / 0.22), 0 6px 18px hsl(var(--brand-gold) / 0.27), 0 2px 4px hsl(var(--brand-gold) / 0.1);
+    --action-outline-border: linear-gradient(135deg, hsl(var(--brand-gold-light)) 0%, hsl(var(--brand-gold)) 45%, hsl(var(--brand-gold-dark)) 100%);
   }
 
   .dark {

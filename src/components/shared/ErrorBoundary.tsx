@@ -41,13 +41,13 @@ export class ErrorBoundary extends React.Component<Props, State> {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <button
                 onClick={this.handleReset}
-                className="px-6 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary-hover transition-colors cursor-pointer"
+                className="brand-button button-primary px-6 py-2.5 rounded-lg text-sm cursor-pointer"
               >
                 Try Again
               </button>
               <a
                 href="/"
-                className="px-6 py-2.5 rounded-lg border border-border text-sm font-medium hover:bg-accent transition-colors text-foreground"
+                className="brand-button button-outline px-6 py-2.5 rounded-lg border text-sm font-medium"
               >
                 Go to Homepage
               </a>
