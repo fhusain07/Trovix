@@ -41,11 +41,15 @@ for (const path of renderPaths) {
     ["property", "og:url", meta.canonical],
     ["name", "twitter:title", meta.title],
     ["name", "twitter:description", meta.description],
+    ["property", "og:image", meta.image],
+    ["name", "twitter:image", meta.image],
+    ["property", "og:image:alt", meta.imageAlt],
+    ["name", "twitter:image:alt", meta.imageAlt],
   ];
   for (const [attribute, key, value] of tags)
     html = html.replace(
       new RegExp(
-        "<meta " + attribute + '="' + key + '" content="[^"]*"\\s*/?>',
+        "<meta\\s+" + attribute + '="' + key + '"\\s+content="[^"]*"\\s*/?>',
       ),
       "<meta " +
         attribute +

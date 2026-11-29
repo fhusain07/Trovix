@@ -7,6 +7,12 @@ export const site = {
     "https://wa.me/918956121778?text=Hi%20Trovix%2C%20I%27d%20like%20to%20discuss%20a%20project.",
 };
 
+export const campusLinks = {
+  webLogin: "https://campus.trovixtech.com/",
+  androidApp:
+    "https://play.google.com/store/apps/details?id=com.trovix.sms",
+};
+
 export const technologies = [
   {
     name: "React",

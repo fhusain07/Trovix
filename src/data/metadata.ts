@@ -6,8 +6,15 @@ export interface PageMetadata {
   description: string;
   canonical: string;
   noindex?: boolean;
+  image: string;
+  imageAlt: string;
 }
 const basic = [
+  [
+    "/campus",
+    "School Management Software | Trovix Campus",
+    "Explore Trovix Campus for student records, attendance, school fees and linked family access. See the workflows and request a school-focused demo.",
+  ],
   [
     "/",
     "Custom Software, SaaS & CRM Development | Trovix",
@@ -124,10 +131,21 @@ export function getPageMetadata(pathname: string): PageMetadata {
     canonical:
       site.url + (service || project || basicPage ? canonicalPath : "/404"),
     noindex,
+    image:
+      site.url +
+      (canonicalPath === "/campus"
+        ? "/images/campus/social-card.png"
+        : "/branding/company/og-light.jpg"),
+    imageAlt:
+      canonicalPath === "/campus"
+        ? "Trovix Campus — school records, attendance and fees. Connected."
+        : "Trovix — custom software, SaaS and automation.",
   };
 }
 export function getStructuredData(pathname: string) {
-  const path = aliases[pathname] ?? pathname;
+  const normalized =
+    pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  const path = aliases[normalized] ?? normalized;
   const service = services.find((item) => "/services/" + item.slug === path);
   const project = projects.find((item) => "/portfolio/" + item.slug === path);
   const organization = {
@@ -145,6 +163,18 @@ export function getStructuredData(pathname: string) {
     },
   };
   const graph: Record<string, unknown>[] = [organization];
+  if (path === "/campus")
+    graph.push({
+      "@type": "SoftwareApplication",
+      "@id": site.url + "/campus#software",
+      name: "Trovix Campus",
+      url: site.url + "/campus",
+      description: getPageMetadata("/campus").description,
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Web browser",
+      publisher: { "@id": organization["@id"] },
+      image: site.url + "/images/campus/social-card.png",
+    });
   if (service)
     graph.push({
       "@type": "Service",
@@ -182,9 +212,11 @@ export function getStructuredData(pathname: string) {
       "@type": "ListItem",
       position: crumbs.length + 1,
       name:
-        service?.title ??
-        project?.title ??
-        getPageMetadata(path).title.split(" | ")[0],
+        path === "/campus"
+          ? "Trovix Campus"
+          : (service?.title ??
+            project?.title ??
+            getPageMetadata(path).title.split(" | ")[0]),
       item: site.url + path,
     });
     graph.push({ "@type": "BreadcrumbList", itemListElement: crumbs });
