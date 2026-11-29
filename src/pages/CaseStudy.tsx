@@ -3,6 +3,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { projects, type Project } from "@/data/portfolio";
 import { Breadcrumbs, FinalCTA } from "@/components/shared/PageElements";
 import NotFound from "@/NotFound";
+import { ProgressiveImage } from "@/components/shared/ProgressiveImage";
 
 export default function CaseStudy({
   reviewProject,
@@ -51,7 +52,7 @@ export default function CaseStudy({
       </header>
       {project.image && (
         <figure className={`container case-image project-${project.accent}`}>
-          <img
+          <ProgressiveImage
             src={project.image}
             width="960"
             height="640"

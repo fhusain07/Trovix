@@ -1,6 +1,10 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
+import { ButtonFeedback } from "@/components/shared/LoadingStates";
+import { FeedbackState } from "@/components/shared/FeedbackState";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
+import { failureKind, RequestFailure } from "@/lib/requestFailure";
 import { services, partnershipModels } from "@/data/site";
 import {
   approvedInquiryEndpoint,
@@ -31,6 +35,9 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
     "idle" | "sending" | "success" | "error" | "draft"
   >("idle");
   const [draft, setDraft] = useState("");
+  const [failure, setFailure] = useState<unknown>(null);
+  const pending = useRef(false);
+  const online = useOnlineStatus();
   const formRef = useRef<HTMLFormElement>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
   const fields: Field[] = [
@@ -135,7 +142,7 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
   ];
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "sending") return;
+    if (pending.current) return;
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form).entries()) as Record<
       string,
@@ -158,6 +165,13 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
       requestAnimationFrame(() => feedbackRef.current?.focus());
       return;
     }
+    if (!navigator.onLine) {
+      setFailure(new TypeError("Network request failed while offline"));
+      setStatus("error");
+      requestAnimationFrame(() => feedbackRef.current?.focus());
+      return;
+    }
+    pending.current = true;
     setStatus("sending");
     try {
       const response = await fetch(endpoint, {
@@ -176,19 +190,25 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
             : "Project inquiry",
         }),
       });
-      if (
-        !response.ok ||
-        !response.headers.get("content-type")?.includes("application/json")
-      )
-        throw new Error("Not accepted");
+      if (!response.ok)
+        throw new RequestFailure(
+          `Inquiry request returned HTTP ${response.status}`,
+          response.status,
+        );
+      if (!response.headers.get("content-type")?.includes("application/json"))
+        throw new Error("Delivery acknowledgement was not readable");
       const data: { ok?: boolean; success?: boolean } = await response.json();
       if (data.ok !== true && data.success !== true)
         throw new Error("No delivery acknowledgement");
       setStatus("success");
+      setFailure(null);
       setDraft("");
       formRef.current?.reset();
-    } catch {
+    } catch (error) {
+      setFailure(error);
       setStatus("error");
+    } finally {
+      pending.current = false;
     }
     requestAnimationFrame(() => feedbackRef.current?.focus());
   }
@@ -202,6 +222,7 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
         if (status !== "sending") {
           setStatus("idle");
           setDraft("");
+          setFailure(null);
         }
       }}
       aria-label={isPartner ? "Partnership inquiry" : "Project inquiry"}
@@ -294,17 +315,25 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
           type="submit"
           className="action action-primary form-submit"
           disabled={status === "sending"}
+          aria-busy={status === "sending"}
         >
-          {status === "sending"
-            ? "Sending…"
-            : endpoint
-              ? "Send Inquiry"
-              : "Prepare Email Draft"}
-          <ArrowUpRight size={16} aria-hidden="true" />
+          <ButtonFeedback
+            status={
+              status === "sending"
+                ? "loading"
+                : status === "success"
+                  ? "success"
+                  : "idle"
+            }
+            label={endpoint ? "Send Inquiry" : "Prepare Email Draft"}
+            loadingLabel="Sending…"
+            successLabel="Sent"
+          />
         </button>
       </fieldset>
       <div
         ref={feedbackRef}
+        className="form-feedback"
         tabIndex={-1}
         aria-live="polite"
         aria-atomic="true"
@@ -317,11 +346,24 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
             in touch.
           </div>
         )}
-        {status === "error" && (
-          <div className="form-status error">
-            We could not confirm your submission. Your details are still here.
-            Please try again, or send the prepared email below.
-          </div>
+        {(status === "error" || (status === "sending" && failure !== null)) && (
+          <FeedbackState
+            compact
+            heading="h3"
+            kind={failureKind(failure, online)}
+            title={
+              failureKind(failure, online) === "content"
+                ? "Your inquiry wasn't confirmed."
+                : undefined
+            }
+            retrying={status === "sending"}
+            description={
+              failure instanceof Error && failure.name === "TimeoutError"
+                ? "The request took too long, so delivery wasn't confirmed. Your details are still here. Try again, or use the prepared email below."
+                : "We couldn't confirm your submission. Your details are still here. Try again, or send the prepared email below."
+            }
+            onRetry={() => formRef.current?.requestSubmit()}
+          />
         )}
         {status === "draft" && (
           <div className="form-status">

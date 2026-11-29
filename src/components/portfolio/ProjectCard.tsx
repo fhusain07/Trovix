@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/portfolio";
+import { ProgressiveImage } from "@/components/shared/ProgressiveImage";
 export function ProjectCard({
   project,
   basePath = "/portfolio",
@@ -16,7 +17,7 @@ export function ProjectCard({
         aria-label={`Explore ${project.title}`}
       >
         {project.image ? (
-          <img
+          <ProgressiveImage
             src={project.image}
             alt={
               project.type === "Demo"

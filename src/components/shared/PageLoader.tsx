@@ -1,29 +1,31 @@
-import React from 'react';
-import { logoAssets } from '@/theme/logoAssets';
-import { useTheme } from '@/contexts/ThemeContext';
+import { TrovixLoader, SectionLoader } from "./LoadingStates";
 
-export const PageLoader: React.FC = () => {
-  const { theme } = useTheme();
+export function PageLoader({
+  fullPage = false,
+  portfolio = false,
+}: {
+  fullPage?: boolean;
+  portfolio?: boolean;
+}) {
   return (
     <div
-      className="min-h-screen flex items-center justify-center bg-background"
-      role="status"
-      aria-label="Loading page"
+      className={
+        fullPage
+          ? "page-loader page-loader--initial"
+          : "page-loader page-loader--route"
+      }
     >
-      <div className="flex flex-col items-center gap-4">
-        <img
-          src={theme === 'dark' ? logoAssets.iconOnDark : logoAssets.iconOnLight}
-          alt=""
-          width={64}
-          height={64}
-          aria-hidden="true"
-        />
-        <div className="relative w-12 h-12">
-          <div className="absolute inset-0 rounded-full border-2 border-gold/20" />
-          <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-gold animate-spin" />
+      <TrovixLoader
+        compact={!fullPage}
+        label={
+          fullPage ? "A little clarity is on its way." : "Loading this page…"
+        }
+      />
+      {!fullPage && (
+        <div className="container route-skeleton">
+          <SectionLoader variant={portfolio ? "portfolio" : "text"} />
         </div>
-        <span className="text-sm text-muted-foreground">Loading…</span>
-      </div>
+      )}
     </div>
   );
-};
+}

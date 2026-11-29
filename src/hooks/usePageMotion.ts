@@ -17,7 +17,7 @@ const revealTargets = [
   ".partnership-banner > :not(.partnership-symbol)",
   ".faq-section > div:first-child > *", ".faq-list > details",
   ".contact-aside > :is(.eyebrow, h2, p, .contact-method)",
-  ".cta-section > :not(.cta-orbit)",
+  ".cta-section > :not(.cta-orbit, .ambient-field)",
 ].join(",");
 
 /** Small, bounded visual-only scroll response. Measurements happen on resize,

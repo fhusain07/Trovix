@@ -16,6 +16,24 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const toggle = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      if (header.current)
+        header.current.dataset.scrolled = String(window.scrollY > 16);
+      frame = 0;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
   useEffect(() => {
     if (!isOpen) return;
     panel.current?.querySelector<HTMLAnchorElement>("a")?.focus();
@@ -54,7 +72,7 @@ export function Navbar() {
     };
   }, [isOpen]);
   return (
-    <header className="site-header">
+    <header className="site-header" ref={header} data-scrolled="false">
       <div className="container header-inner">
         <Link to="/" aria-label="Trovix home" onClick={() => setIsOpen(false)}>
           <BrandLogo />
@@ -70,7 +88,13 @@ export function Navbar() {
           <button
             className="icon-button theme-toggle"
             type="button"
-            onClick={toggleTheme}
+            onClick={(event) => {
+              const bounds = event.currentTarget.getBoundingClientRect();
+              toggleTheme({
+                x: bounds.left + bounds.width / 2,
+                y: bounds.top + bounds.height / 2,
+              });
+            }}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
           >
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}

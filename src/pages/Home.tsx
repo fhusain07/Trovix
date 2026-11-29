@@ -26,6 +26,8 @@ import { ProductVisual } from "@/components/shared/ProductVisual";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { HowWeWork } from "@/components/sections/HowWeWork";
 import { FAQSection } from "@/components/sections/FAQSection";
+import { AmbientField } from "@/components/shared/AmbientField";
+import { ProgressiveImage } from "@/components/shared/ProgressiveImage";
 const icons = [
   Code2,
   Cloud,
@@ -41,6 +43,7 @@ export default function Home() {
   return (
     <>
       <section className="hero container">
+        <AmbientField variant="cosmic" />
         <div className="hero-copy">
           <p className="eyebrow">
             <span />
@@ -143,7 +146,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="portfolio-empty">
-              <img
+              <ProgressiveImage
                 src="/images/portfolio-abstract.svg"
                 width="560"
                 height="300"

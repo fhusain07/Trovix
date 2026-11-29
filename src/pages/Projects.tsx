@@ -2,6 +2,8 @@ import { useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
+import { ProgressiveImage } from "@/components/shared/ProgressiveImage";
+import { FeedbackState } from "@/components/shared/FeedbackState";
 import {
   ActionLink,
   FinalCTA,
@@ -89,9 +91,11 @@ export default function Projects() {
                 ))}
               </div>
             ) : (
-              <div className="empty-state">
-                <h2>No projects match these filters.</h2>
-                <p>Try another category or technology.</p>
+              <FeedbackState
+                kind="empty"
+                title="No projects match these filters."
+                description="Try another category or technology."
+              >
                 <button
                   className="action action-secondary"
                   type="button"
@@ -103,12 +107,12 @@ export default function Projects() {
                   <X size={16} />
                   Clear filters
                 </button>
-              </div>
+              </FeedbackState>
             )}
           </>
         ) : (
           <div className="portfolio-empty">
-            <img
+            <ProgressiveImage
               src="/images/portfolio-abstract.svg"
               width="560"
               height="300"

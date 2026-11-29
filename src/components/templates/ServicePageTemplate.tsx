@@ -10,10 +10,12 @@ import {
 } from "@/components/shared/PageElements";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { HowWeWork } from "@/components/sections/HowWeWork";
+import { AmbientField } from "@/components/shared/AmbientField";
 export function ServicePageTemplate({ service }: { service: Service }) {
   return (
     <>
       <header className="page-intro container service-detail-hero">
+        <AmbientField variant="contour" />
         <Breadcrumbs
           items={[
             { label: "Services", to: "/services" },
