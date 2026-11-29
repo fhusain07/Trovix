@@ -11,6 +11,7 @@ import About from "./pages/About";
 import Technologies from "./pages/Technologies";
 import Partners from "./pages/Partners";
 import Contact from "./pages/Contact";
+import Campus from "./pages/Campus";
 import Privacy from "./pages/PrivacyPolicy";
 import Terms from "./pages/TermsOfService";
 import AccountDeletion from "./pages/AccountDeletion";
@@ -40,6 +41,7 @@ export function render(path: string): string {
             Technologies,
             Partners,
             Contact,
+            Campus,
             Privacy,
             Terms,
             AccountDeletion,

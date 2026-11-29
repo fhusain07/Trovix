@@ -6,6 +6,8 @@ interface SEOOptions {
   description: string;
   canonical?: string;
   noindex?: boolean;
+  image?: string;
+  imageAlt?: string;
 }
 function setMeta(selector: string, value: string, attribute = "content") {
   document.querySelector(selector)?.setAttribute(attribute, value);
@@ -15,6 +17,8 @@ export function useSEO({
   description,
   canonical,
   noindex,
+  image,
+  imageAlt,
 }: SEOOptions): void {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -24,6 +28,8 @@ export function useSEO({
       const attr = network === "og" ? "property" : "name";
       setMeta(`meta[${attr}="${network}:title"]`, title);
       setMeta(`meta[${attr}="${network}:description"]`, description);
+      if (image) setMeta(`meta[${attr}="${network}:image"]`, image);
+      if (imageAlt) setMeta(`meta[${attr}="${network}:image:alt"]`, imageAlt);
     }
     if (canonical) {
       setMeta('link[rel="canonical"]', canonical, "href");
@@ -36,5 +42,5 @@ export function useSEO({
     const schema = document.getElementById("page-schema");
     if (schema)
       schema.textContent = JSON.stringify(getStructuredData(pathname));
-  }, [title, description, canonical, noindex, pathname]);
+  }, [title, description, canonical, noindex, image, imageAlt, pathname]);
 }

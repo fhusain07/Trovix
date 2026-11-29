@@ -2,6 +2,24 @@
 
 React 19 + TypeScript + Vite + React Router, retaining the existing Tailwind theme and Trovix gold/charcoal branding.
 
+## Campus product page
+
+`/campus` uses the same client/server route maps, theme, metadata and prerender pipeline as the company pages. Its page and route-scoped styles live in `src/pages/Campus.tsx` and `src/styles/campus.css`. It presents student/admission records, class administration, attendance, fees, published homework/timetables and linked-family views. It makes no pricing, customer, certification, guaranteed-service or prototype-module claims.
+
+`public/images/campus/{dashboard,fees}-{light,dark}.webp` are captures of unchanged `sms` UI components at `b3886e1`, rendered with synthetic props in an isolated local harness. Dashboard captures use `DashboardWorkspace`/`DashboardGreeting`; family fee captures use `GuardianPaymentMetrics`/`GuardianOutstandingLedger`. The harness blocked all external and API requests and used no school accounts. These are component previews, not screenshots of a live school deployment or evidence of backend acceptance. The page labels the demo data and offers full-size images. Keep future replacements synthetic and source-accurate; never publish operational school captures.
+
+The primary CTA opens the page's demo-contact section. Email prepares a Campus-specific message in the visitor's mail application; WhatsApp uses the existing company contact. The visitor must send the message, and a demo is confirmed directly. No additional form, lead backend or tracking was introduced.
+
+The mobile showcase is implemented in `src/components/campus/CampusMobileShowcase.tsx`, with its reviewed asset inventory in `src/data/campusMobile.ts`. Fourteen 720×1600 lossless PNGs in `public/images/campus/mobile/` cover eight views across Dashboard, Attendance, Fees, Homework, Timetable and Student Profile. Twelve captures are identifiable family views, one is staff attendance, and the profile capture does not identify a specific signed-in role. Only supplied light/dark captures are offered; missing themes are never synthesized. The genuine unpublished timetable and existing attendance/homework states remain unchanged. Captures represent different moments, not one synchronized session.
+
+The supplied originals were moved intact from `public/images/campus/demo screen shorts/` to the ignored, private `.trovix-review/campus-mobile/originals/demo screen shorts/` folder so Vite cannot copy real-data images into a public build. SHA-256 checks verify all fourteen originals are unchanged. Built-in image editing provided fictional replacement text; only approved text/status-bar regions were composited back onto the originals, retaining original pixels elsewhere. Private edit plans, source mappings, OCR reviews and pixel-comparison results stay in `.trovix-review/campus-mobile/`. Do not move these originals or audit files into `public`, imports or tracked source.
+
+The demo family uses Maya Anika Shah, Arjun Shah, Aarav Shah and Anika Shah; staff attendance also uses Nila Anika Mehta and Kabir Rao. Admission identifiers, personal dates, school identity, parent contact details, initials, financial figures and personal status-bar notifications were sanitized. The phone number is deliberately non-working. Related fee captures use ₹9,600 due, ₹6,400 overdue, ₹8,000 recorded paid, ₹800 per visible item and ₹4,000 for five selected items. Only the `V2` suffix was removed from timetable headings; no lessons or successful payments were invented. OCR is a supplemental check; every published capture also requires visual review. Future screenshots must pass the same privacy review before being added to the public inventory.
+
+The `/campus` title/description/canonical, social card and application/breadcrumb schema use the existing metadata builder. Its URL is included in the generated sitemap; robots rules already allow public content. Software schema deliberately omits prices, offers and reviews; no rich-result eligibility or ranking is claimed.
+
+Search Console ownership cannot be inferred from source. The analytics helper still has its existing placeholder ID; no GA4/GTM/Ads account or ID was added. After a separately authorized deployment, the owner should open the existing Search Console property, or add a Domain property for `trovixtech.com` and verify the Google-provided DNS record through the domain provider. Then submit `https://www.trovixtech.com/sitemap.xml` and inspect `https://www.trovixtech.com/campus` using URL Inspection. See [Google's ownership verification instructions](https://support.google.com/webmasters/answer/9008080?hl=en). No Google account settings were changed.
+
 ## Local development
 
 Use Node.js 22.18+ (Node 24 was used for verification) and the existing Yarn lockfile. Dependencies are already installed in this checkout.

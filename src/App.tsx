@@ -10,6 +10,7 @@ const pages: RoutePages = {
   Technologies: lazy(() => import("@/pages/Technologies")),
   Partners: lazy(() => import("@/pages/Partners")),
   Contact: lazy(() => import("@/pages/Contact")),
+  Campus: lazy(() => import("@/pages/Campus")),
   Privacy: lazy(() => import("@/pages/PrivacyPolicy")),
   Terms: lazy(() => import("@/pages/TermsOfService")),
   AccountDeletion: lazy(() => import("@/pages/AccountDeletion")),

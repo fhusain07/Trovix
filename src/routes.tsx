@@ -3,6 +3,8 @@ import { Routes, Route } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { ErrorBoundary } from "@/components/shared/ErrorBoundary";
 import NotFound from "@/NotFound";
+// Include route-scoped styles in the initial CSS so prerendered Campus is styled without JS.
+import "@/styles/campus.css";
 
 export interface RoutePages {
   Home: ComponentType;
@@ -14,6 +16,7 @@ export interface RoutePages {
   Technologies: ComponentType;
   Partners: ComponentType;
   Contact: ComponentType;
+  Campus: ComponentType;
   Privacy: ComponentType;
   Terms: ComponentType;
   AccountDeletion: ComponentType;
@@ -34,6 +37,7 @@ export function SiteRoutes({ pages }: { pages: RoutePages }) {
     Technologies,
     Partners,
     Contact,
+    Campus,
     Privacy,
     Terms,
     AccountDeletion,
@@ -55,6 +59,7 @@ export function SiteRoutes({ pages }: { pages: RoutePages }) {
           <Route path="technologies" element={<Technologies />} />
           <Route path="partners" element={<Partners />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="campus" element={<Campus />} />
           <Route path="careers" element={<Careers />} />
           <Route path="thank-you" element={<ThankYou />} />
           {DraftPortfolio && (
