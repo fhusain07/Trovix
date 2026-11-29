@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowDown,
@@ -9,6 +9,7 @@ import {
   Check,
   ChevronDown,
   ClipboardCheck,
+  Download,
   GraduationCap,
   Mail,
   Maximize2,
@@ -20,7 +21,7 @@ import { Breadcrumbs, SectionHeading } from "@/components/shared/PageElements";
 import { AmbientField } from "@/components/shared/AmbientField";
 import { ProgressiveImage } from "@/components/shared/ProgressiveImage";
 import { useTheme } from "@/contexts/ThemeContext";
-import { site } from "@/data/site";
+import { campusLinks, site } from "@/data/site";
 import { CampusMobileShowcase } from "@/components/campus/CampusMobileShowcase";
 
 // Captured from unchanged sms components at b3886e1 using synthetic props.
@@ -50,6 +51,22 @@ function CampusScreen({
   const { theme } = useTheme();
   const preview = previews[view];
   const src = `/images/campus/${view}-${theme}.webp`;
+  const [isFullSizeOpen, setIsFullSizeOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isFullSizeOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsFullSizeOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isFullSizeOpen]);
+
   return (
     <figure className={`campus-screen campus-screen--${view}`}>
       <div className="campus-screen-bar">
@@ -59,14 +76,13 @@ function CampusScreen({
           <i />
         </span>
         <span>{preview.title}</span>
-        <a
-          href={src}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={() => setIsFullSizeOpen(true)}
           aria-label={`Open full-size preview: ${preview.title}`}
         >
           <Maximize2 size={15} aria-hidden="true" />
-        </a>
+        </button>
       </div>
       <ProgressiveImage
         src={src}
@@ -77,6 +93,27 @@ function CampusScreen({
         fetchPriority={priority ? "high" : "auto"}
       />
       <figcaption>Actual Campus components. Synthetic demo data.</figcaption>
+      {isFullSizeOpen && (
+        <div
+          className="campus-fullsize"
+          role="dialog"
+          aria-modal="true"
+          aria-label={preview.title}
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsFullSizeOpen(false);
+          }}
+        >
+          <button
+            type="button"
+            className="campus-fullsize-close"
+            onClick={() => setIsFullSizeOpen(false)}
+            aria-label="Close full-size preview"
+          >
+            Close
+          </button>
+          <img src={src} alt={preview.alt} />
+        </div>
+      )}
     </figure>
   );
 }
@@ -201,7 +238,28 @@ export default function Campus() {
                 experience.
               </p>
               <div className="campus-actions">
-                <a href="#school-demo" className="action action-primary">
+                <a
+                  href={campusLinks.webLogin}
+                  className="action action-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Access Web Application (opens in a new tab)"
+                >
+                  Access Web Application{" "}
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+                <a
+                  href={campusLinks.androidApp}
+                  className="action action-secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download Mobile App (opens in a new tab)"
+                >
+                  Download Mobile App <Download size={17} aria-hidden="true" />
+                </a>
+              </div>
+              <div className="campus-hero-links">
+                <a href="#school-demo" className="campus-explore">
                   Request a School Demo{" "}
                   <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
@@ -486,7 +544,7 @@ export default function Campus() {
             <span /> LET’S LOOK AT YOUR SCHOOL’S WORKFLOW
           </p>
           <h2>
-            Your school has its own way of working.
+            Your school has its own way of working.{" "}
             <br />
             <span className="gold-text">Let’s start there.</span>
           </h2>
@@ -496,16 +554,31 @@ export default function Campus() {
             demonstration.
           </p>
           <div className="campus-actions">
-            <a href={demoEmail} className="action action-primary">
-              <Mail size={17} aria-hidden="true" /> Email a Demo Request
-            </a>
             <a
-              href={site.whatsapp}
+              href={campusLinks.webLogin}
+              className="action action-primary"
               target="_blank"
               rel="noopener noreferrer"
-              className="action action-secondary"
+              aria-label="Access Web Application (opens in a new tab)"
             >
-              <MessageCircle size={17} aria-hidden="true" /> Talk on WhatsApp
+              Access Web Application{" "}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+            <a
+              href={campusLinks.androidApp}
+              className="action action-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download Android App (opens in a new tab)"
+            >
+              Download Android App <Download size={17} aria-hidden="true" />
+            </a>
+            <a
+              href={demoEmail}
+              className="action action-secondary"
+              aria-label="Request a Demo by email"
+            >
+              <Mail size={17} aria-hidden="true" /> Request a Demo
             </a>
           </div>
           <p className="campus-contact-note">
@@ -514,6 +587,13 @@ export default function Campus() {
             Trovix.
           </p>
           <div className="campus-contact-links">
+            <a
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle size={15} aria-hidden="true" /> Talk on WhatsApp
+            </a>
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <Link to="/contact">
               Other ways to contact us{" "}

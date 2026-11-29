@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BookOpen,
   CalendarDays,
   ClipboardCheck,
+  Download,
   LayoutDashboard,
   Maximize2,
   Moon,
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 import { ProgressiveImage } from "@/components/shared/ProgressiveImage";
+import { campusLinks } from "@/data/site";
 import {
   campusMobileScreens,
   mobileCapturePath,
@@ -61,6 +63,7 @@ export function CampusMobileShowcase() {
   const { theme } = useTheme();
   const [category, setCategory] = useState<MobileCategory>("dashboard");
   const [selectedId, setSelectedId] = useState("family-home");
+  const [isFullSizeOpen, setIsFullSizeOpen] = useState(false);
   const [themeOverride, setThemeOverride] = useState<MobileCaptureTheme | null>(
     null,
   );
@@ -75,6 +78,20 @@ export function CampusMobileShowcase() {
   const filename = screen.captures[captureTheme]!;
   const otherTheme = captureTheme === "light" ? "dark" : "light";
   const otherFilename = screen.captures[otherTheme];
+
+  useEffect(() => {
+    if (!isFullSizeOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsFullSizeOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isFullSizeOpen]);
 
   return (
     <section id="mobile-app" className="campus-mobile-section">
@@ -178,15 +195,26 @@ export function CampusMobileShowcase() {
             </div>
 
             <a
-              className="text-link campus-mobile-expand"
-              href={mobileCapturePath(filename)}
+              href={campusLinks.androidApp}
+              className="action action-secondary campus-play-download"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Download on Google Play — Trovix Campus (opens in a new tab)"
+            >
+              <Download size={22} strokeWidth={1.75} aria-hidden="true" />
+              <span>
+                Download on <strong>Google Play</strong>
+              </span>
+            </a>
+
+            <button
+              type="button"
+              className="text-link campus-mobile-expand"
+              onClick={() => setIsFullSizeOpen(true)}
             >
               Open full-size screenshot{" "}
               <Maximize2 size={15} aria-hidden="true" />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            </button>
             <p className="campus-mobile-disclosure">
               Actual app captures. Names, identifiers, contact details and
               financial figures have been replaced with fictional demo data.
@@ -222,6 +250,30 @@ export function CampusMobileShowcase() {
             </figcaption>
           </figure>
         </div>
+        {isFullSizeOpen && (
+          <div
+            className="campus-fullsize"
+            role="dialog"
+            aria-modal="true"
+            aria-label={screen.title}
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setIsFullSizeOpen(false);
+            }}
+          >
+            <button
+              type="button"
+              className="campus-fullsize-close"
+              onClick={() => setIsFullSizeOpen(false)}
+              aria-label="Close full-size screenshot"
+            >
+              Close
+            </button>
+            <img
+              src={mobileCapturePath(filename)}
+              alt={`${screen.alt}, ${captureTheme} appearance`}
+            />
+          </div>
+        )}
       </div>
     </section>
   );
