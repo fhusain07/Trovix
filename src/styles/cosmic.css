@@ -1,0 +1,139 @@
+/* Celestial composition for the homepage hero and the recovery illustration. */
+.ambient-field--cosmic {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 6%,
+    black 88%,
+    transparent
+  );
+}
+.cosmic-atmosphere,
+.cosmic-beam,
+.cosmic-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cosmic-atmosphere {
+  background:
+    radial-gradient(ellipse at 78% 35%, var(--cosmic-depth), transparent 65%),
+    radial-gradient(ellipse at 92% 8%, var(--ambient-halo), transparent 42%);
+  mix-blend-mode: var(--ambient-blend);
+}
+.cosmic-beam {
+  background: conic-gradient(
+    from 181deg at 88% 3%,
+    transparent 0deg,
+    var(--cosmic-beam) 7deg,
+    transparent 13deg,
+    var(--cosmic-beam) 21deg,
+    transparent 28deg,
+    var(--ambient-halo) 37deg,
+    transparent 48deg
+  );
+  mask-image: radial-gradient(ellipse at 88% 3%, black, transparent 74%);
+  filter: blur(9px);
+  mix-blend-mode: var(--ambient-blend);
+  transform: translate3d(
+    calc(var(--ambient-x) * 9px),
+    calc(var(--ambient-y) * 5px),
+    0
+  );
+  opacity: 0.7;
+}
+.ambient-field--cosmic .ambient-grid {
+  opacity: 0.06;
+}
+.ambient-field--cosmic .ambient-orbit {
+  border-color: var(--cosmic-path);
+  border-top-color: var(--ambient-contour);
+  box-shadow:
+    0 0 16px hsl(var(--brand-gold) / 0.055),
+    inset 0 0 8px hsl(var(--brand-gold) / 0.035);
+}
+.ambient-orbit--far {
+  width: 84%;
+  height: 42%;
+  right: -14%;
+  top: 28%;
+  opacity: 0.6;
+  transform: perspective(1000px)
+    translate3d(calc(var(--ambient-x) * 7px), calc(var(--ambient-y) * 5px), 0)
+    rotateX(22deg) rotateZ(-19deg);
+  animation-duration: 210s;
+  animation-direction: reverse;
+}
+.ambient-orbit--near {
+  width: 74%;
+  height: 62%;
+  right: -9%;
+  top: 18%;
+  opacity: 0.75;
+  transform: perspective(1000px)
+    translate3d(calc(var(--ambient-x) * 23px), calc(var(--ambient-y) * 15px), 0)
+    rotateX(30deg) rotateZ(24deg);
+  animation-duration: 180s;
+}
+.ambient-orbit--equator {
+  width: 80%;
+  height: 33%;
+  right: -10%;
+  top: 31%;
+  opacity: 0.5;
+  transform: perspective(1000px)
+    translate3d(calc(var(--ambient-x) * 14px), calc(var(--ambient-y) * 9px), 0)
+    rotateX(18deg) rotateZ(-33deg);
+  animation-duration: 240s;
+  animation-direction: reverse;
+}
+.ambient-orbit--near > i {
+  left: 85%;
+  top: 14%;
+  width: 4px;
+  height: 4px;
+}
+.ambient-orbit--equator > i {
+  width: 3px;
+  height: 3px;
+}
+@keyframes cosmic-breathe {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cosmic-beam {
+    animation: cosmic-breathe 14s ease-in-out infinite alternate paused;
+  }
+  .ambient-field[data-running="true"] .cosmic-beam {
+    animation-play-state: running;
+  }
+}
+@media (max-width: 767px) {
+  /* The stacked hero needs light across its height, rather than the desktop's
+     right-hand product spotlight. Keep the text's existing content gutters. */
+  .site-refined .hero .ambient-light {
+    width: 140%;
+    height: 100%;
+    right: -20%;
+    top: -12%;
+  }
+  .site-refined .hero .cosmic-atmosphere {
+    background:
+      radial-gradient(ellipse at 50% 22%, var(--cosmic-depth), transparent 62%),
+      radial-gradient(ellipse at 75% 65%, var(--ambient-halo), transparent 65%);
+  }
+  .ambient-field--cosmic .ambient-orbit--far,
+  .ambient-field--cosmic .ambient-orbit--equator {
+    display: none;
+  }
+  .cosmic-beam {
+    filter: blur(5px);
+    animation-duration: 22s;
+  }
+}

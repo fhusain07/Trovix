@@ -86,12 +86,12 @@
   }
 
   /* Inner-page intros share the hero's vocabulary at a shorter cadence. */
-  :is(.page-intro, .case-intro) > * {
+  :is(.page-intro, .case-intro) > :not(.ambient-field) {
     animation: trovix-rise 650ms var(--motion-ease) backwards;
   }
-  :is(.page-intro, .case-intro) > :nth-child(2) { animation-delay: 110ms; }
-  :is(.page-intro, .case-intro) > :nth-child(3) { animation-delay: 220ms; }
-  :is(.page-intro, .case-intro) > :nth-child(n + 4) { animation-delay: 330ms; }
+  :is(.page-intro, .case-intro) > :nth-child(2 of :not(.ambient-field)) { animation-delay: 110ms; }
+  :is(.page-intro, .case-intro) > :nth-child(3 of :not(.ambient-field)) { animation-delay: 220ms; }
+  :is(.page-intro, .case-intro) > :nth-child(n + 4 of :not(.ambient-field)) { animation-delay: 330ms; }
   .hero .product-window {
     animation: trovix-dashboard 1100ms var(--motion-ease) 120ms backwards;
   }

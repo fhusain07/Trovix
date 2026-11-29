@@ -1,5 +1,5 @@
-﻿import React from 'react';
-import { BrandLogo } from '@/theme/BrandLogo';
+import React from "react";
+import { ErrorRecovery } from "./ErrorRecovery";
 
 interface Props {
   children: React.ReactNode;
@@ -8,52 +8,39 @@ interface Props {
 interface State {
   hasError: boolean;
   error: Error | null;
+  attempts: number;
 }
 
 export class ErrorBoundary extends React.Component<Props, State> {
   constructor(props: Props) {
     super(props);
-    this.state = { hasError: false, error: null };
+    this.state = { hasError: false, error: null, attempts: 0 };
   }
 
-  static getDerivedStateFromError(error: Error): State {
+  static getDerivedStateFromError(error: Error): Partial<State> {
     return { hasError: true, error };
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo): void {
-    console.error('[ErrorBoundary]', error, info.componentStack);
+    console.error("[ErrorBoundary]", error, info.componentStack);
   }
 
   handleReset = (): void => {
-    this.setState({ hasError: false, error: null });
+    this.setState((state) => ({
+      hasError: false,
+      error: null,
+      attempts: state.attempts + 1,
+    }));
   };
 
   render(): React.ReactNode {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center px-4 bg-background">
-          <div className="text-center max-w-md">
-            <BrandLogo className="mb-6" />
-            <h1 className="text-2xl font-display font-bold mb-3">Something went wrong</h1>
-            <p className="text-muted-foreground mb-8 text-sm">
-              An unexpected error occurred. Please try reloading the page or go back to the homepage.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <button
-                onClick={this.handleReset}
-                className="brand-button button-primary px-6 py-2.5 rounded-lg text-sm cursor-pointer"
-              >
-                Try Again
-              </button>
-              <a
-                href="/"
-                className="brand-button button-outline px-6 py-2.5 rounded-lg border text-sm font-medium"
-              >
-                Go to Homepage
-              </a>
-            </div>
-          </div>
-        </div>
+        <ErrorRecovery
+          error={this.state.error}
+          attempts={this.state.attempts}
+          onReset={this.handleReset}
+        />
       );
     }
 

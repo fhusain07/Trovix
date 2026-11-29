@@ -75,6 +75,27 @@
     --agency-hover: hsl(var(--hover));
     --agency-header: hsl(var(--background) / 0.96);
     --agency-error: hsl(var(--destructive));
+    --surface-edge: color-mix(in srgb, var(--agency-line) 75%, hsl(var(--brand-gold)));
+    --surface-tint: color-mix(in srgb, var(--agency-card) 97%, hsl(var(--brand-gold)));
+    --surface-highlight: inset 0 1px 0 hsl(var(--brand-surface) / 0.7);
+    --surface-shadow: var(--surface-highlight), 0 8px 28px hsl(var(--brand-dark) / 0.045);
+    --surface-shadow-raised: var(--surface-highlight), 0 16px 40px hsl(var(--brand-dark) / 0.09);
+    --radius-panel: 16px;
+    --radius-media: 12px;
+    --ambient-line: hsl(var(--brand-gold-dark) / 0.22);
+    --ambient-contour: hsl(var(--brand-gold-dark) / 0.25);
+    --ambient-halo: hsl(var(--brand-gold) / 0.16);
+    --ambient-cursor: hsl(var(--brand-gold) / 0.13);
+    --ambient-particle: hsl(var(--brand-gold-dark) / 0.62);
+    --ambient-blend: multiply;
+    --cosmic-particle: hsl(var(--brand-gold-dark));
+    --cosmic-highlight: hsl(var(--brand-gold));
+    --cosmic-depth: hsl(var(--brand-gold) / 0.1);
+    --cosmic-beam: hsl(var(--brand-gold) / 0.14);
+    --cosmic-path: hsl(var(--brand-gold-dark) / 0.26);
+    --header-scrolled-bg: hsl(var(--background) / 0.84);
+    --header-scrolled-edge: hsl(var(--brand-gold-dark) / 0.2);
+    --header-scrolled-shadow: 0 8px 28px hsl(var(--brand-dark) / 0.07);
     --action-gold-start: color-mix(in srgb, hsl(var(--brand-gold-light)) 75%, hsl(var(--brand-surface)));
     --action-gold-end: color-mix(in srgb, hsl(var(--brand-gold)) 60%, hsl(var(--brand-gold-dark)));
     --action-gold-hover-end: color-mix(in srgb, hsl(var(--brand-gold)) 45%, hsl(var(--brand-gold-dark)));
@@ -115,6 +136,23 @@
     --divider: 240 5.882353% 20%; /* #303036 */
     --status-success: var(--status-success-on-dark);
     --status-info: var(--status-info-on-dark);
+    --surface-highlight: inset 0 1px 0 hsl(var(--brand-surface) / 0.045);
+    --surface-shadow: var(--surface-highlight), 0 8px 28px hsl(var(--brand-dark) / 0.18);
+    --surface-shadow-raised: var(--surface-highlight), 0 16px 40px hsl(var(--brand-dark) / 0.3);
+    --ambient-line: hsl(var(--brand-gold) / 0.28);
+    --ambient-contour: hsl(var(--brand-gold-light) / 0.24);
+    --ambient-halo: hsl(var(--brand-gold) / 0.19);
+    --ambient-cursor: hsl(var(--brand-gold-light) / 0.12);
+    --ambient-particle: hsl(var(--brand-gold-light) / 0.74);
+    --ambient-blend: screen;
+    --cosmic-particle: hsl(var(--brand-gold-light));
+    --cosmic-highlight: hsl(var(--brand-surface));
+    --cosmic-depth: hsl(var(--brand-gold) / 0.16);
+    --cosmic-beam: hsl(var(--brand-gold-light) / 0.12);
+    --cosmic-path: hsl(var(--brand-gold) / 0.34);
+    --header-scrolled-bg: hsl(var(--background) / 0.8);
+    --header-scrolled-edge: hsl(var(--brand-gold-light) / 0.18);
+    --header-scrolled-shadow: 0 8px 32px hsl(var(--brand-dark) / 0.35);
   }
 
   .glass-effect {

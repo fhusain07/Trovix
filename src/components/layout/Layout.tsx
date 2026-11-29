@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
@@ -8,11 +8,19 @@ import { useSEO } from "@/hooks/useSEO";
 import { getPageMetadata } from "@/data/metadata";
 import { PageLoader } from "@/components/shared/PageLoader";
 import { usePageMotion } from "@/hooks/usePageMotion";
+import { OfflineNotice } from "@/components/shared/FeedbackState";
+
+function ReadyOutlet({ onReady }: { onReady: () => void }) {
+  useEffect(onReady, [onReady]);
+  return <Outlet />;
+}
 
 export function Layout() {
   const location = useLocation();
   const previousPath = useRef(location.pathname);
   const main = useRef<HTMLElement>(null);
+  const [hasLoaded, setHasLoaded] = useState(false);
+  const markReady = useCallback(() => setHasLoaded(true), []);
   usePageMotion(main, location.pathname);
   useSEO(getPageMetadata(location.pathname));
   useEffect(() => {
@@ -29,14 +37,22 @@ export function Layout() {
     previousPath.current = location.pathname;
   }, [location.pathname, location.hash]);
   return (
-    <div className="site-shell">
+    <div className="site-shell site-refined">
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
       <Navbar key={location.pathname} />
+      <OfflineNotice />
       <main id="main-content" tabIndex={-1} ref={main}>
-        <Suspense fallback={<PageLoader />}>
-          <Outlet />
+        <Suspense
+          fallback={
+            <PageLoader
+              fullPage={!hasLoaded}
+              portfolio={location.pathname.startsWith("/portfolio")}
+            />
+          }
+        >
+          <ReadyOutlet onReady={markReady} />
         </Suspense>
       </main>
       <Footer />

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { AmbientField } from "./AmbientField";
 
 export function ActionLink({
   to,
@@ -59,6 +60,7 @@ export function PageIntro({
 }) {
   return (
     <header className="page-intro container">
+      <AmbientField variant="contour" />
       <p className="eyebrow">
         <span />
         {eyebrow}
@@ -97,7 +99,7 @@ export function Breadcrumbs({
 export function FinalCTA({ partnership = false }: { partnership?: boolean }) {
   return (
     <section className="container cta-section">
-      <div className="cta-orbit" aria-hidden="true" />
+      <AmbientField />
       <div>
         <p className="eyebrow">
           <span />
