@@ -2,29 +2,6 @@
 .campus-page {
   --campus-space: clamp(64px, 8vw, 112px);
 }
-.campus-header-access {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.campus-header-access a {
-  white-space: nowrap;
-}
-.campus-header-login {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 42px;
-  color: var(--agency-muted);
-  font-size: 12px;
-  font-weight: 500;
-}
-.campus-header-login:hover {
-  color: var(--agency-gold);
-}
-.site-header[data-campus] .mobile-navigation a[href^="https:"] {
-  color: var(--agency-gold);
-}
 .campus-page section[id] {
   scroll-margin-top: 110px;
 }
@@ -619,9 +596,6 @@
   border-radius: 4px;
 }
 @media (max-width: 1099px) {
-  .campus-header-access {
-    display: none;
-  }
   .campus-hero-grid {
     grid-template-columns: 1fr;
     gap: 40px;

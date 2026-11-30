@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 import { BrandLogo } from "@/theme/BrandLogo";
-import { campusLinks } from "@/data/site";
 
 const navLinks = [
   ["Services", "/services"],
@@ -13,8 +12,6 @@ const navLinks = [
   ["For Agencies", "/partners"],
 ];
 export function Navbar() {
-  const { pathname } = useLocation();
-  const isCampus = pathname.replace(/\/+$/, "") === "/campus";
   const [isOpen, setIsOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const toggle = useRef<HTMLButtonElement>(null);
@@ -75,12 +72,7 @@ export function Navbar() {
     };
   }, [isOpen]);
   return (
-    <header
-      className="site-header"
-      ref={header}
-      data-scrolled="false"
-      data-campus={isCampus || undefined}
-    >
+    <header className="site-header" ref={header} data-scrolled="false">
       <div className="container header-inner">
         <Link to="/" aria-label="Trovix home" onClick={() => setIsOpen(false)}>
           <BrandLogo />
@@ -107,33 +99,10 @@ export function Navbar() {
           >
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          {isCampus ? (
-            <div className="campus-header-access">
-              <a
-                href={campusLinks.webLogin}
-                className="campus-header-login"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Web Login — Trovix Campus (opens in a new tab)"
-              >
-                Web Login <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-              <a
-                href={campusLinks.androidApp}
-                className="header-cta"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Get the App — Trovix Campus on Google Play (opens in a new tab)"
-              >
-                Get the App <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            </div>
-          ) : (
-            <Link to="/contact" className="header-cta">
-              Let’s Talk
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-          )}
+          <Link to="/contact" className="header-cta">
+            Let’s Talk
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
           <button
             ref={toggle}
             type="button"
@@ -160,28 +129,6 @@ export function Navbar() {
               <ArrowUpRight size={18} aria-hidden="true" />
             </NavLink>
           ))}
-          {isCampus && (
-            <>
-              <a
-                href={campusLinks.webLogin}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsOpen(false)}
-                aria-label="Web Login — Trovix Campus (opens in a new tab)"
-              >
-                Web Login <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-              <a
-                href={campusLinks.androidApp}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsOpen(false)}
-                aria-label="Get the App — Trovix Campus on Google Play (opens in a new tab)"
-              >
-                Get the App <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-            </>
-          )}
         </nav>
       )}
     </header>
