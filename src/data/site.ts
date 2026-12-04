@@ -3,8 +3,9 @@ export const site = {
   url: "https://www.trovixtech.com",
   email: "info@trovixtech.com",
   location: "Nagpur, Maharashtra, India",
-  whatsapp:
-    "https://wa.me/918956121778?text=Hi%20Trovix%2C%20I%27d%20like%20to%20discuss%20a%20project.",
+  // WhatsApp contact is disabled at the owner's request.
+  // whatsapp:
+  //   "https://wa.me/918956121778?text=Hi%20Trovix%2C%20I%27d%20like%20to%20discuss%20a%20project.",
 };
 
 export const campusLinks = {

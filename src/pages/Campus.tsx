@@ -13,7 +13,7 @@ import {
   GraduationCap,
   Mail,
   Maximize2,
-  MessageCircle,
+  // MessageCircle,
   ReceiptText,
   Users,
 } from "lucide-react";
@@ -582,11 +582,11 @@ export default function Campus() {
             </a>
           </div>
           <p className="campus-contact-note">
-            Email opens your mail application; WhatsApp opens a conversation.
-            Send your message to contact us. A demo is confirmed directly with
-            Trovix.
+            Email opens your mail application. Send your message to contact us.
+            A demo is confirmed directly with Trovix.
           </p>
           <div className="campus-contact-links">
+            {/* WhatsApp contact is disabled at the owner's request.
             <a
               href={site.whatsapp}
               target="_blank"
@@ -594,6 +594,7 @@ export default function Campus() {
             >
               <MessageCircle size={15} aria-hidden="true" /> Talk on WhatsApp
             </a>
+            */}
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <Link to="/contact">
               Other ways to contact us{" "}
