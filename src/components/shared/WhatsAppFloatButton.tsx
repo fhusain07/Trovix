@@ -1,6 +1,7 @@
-import { MessageCircle } from "lucide-react";
-import { site } from "@/data/site";
+// import { MessageCircle } from "lucide-react";
+// import { site } from "@/data/site";
 export function WhatsAppFloatButton() {
+  /* WhatsApp contact is disabled at the owner's request.
   return (
     <a
       href={site.whatsapp}
@@ -13,4 +14,6 @@ export function WhatsAppFloatButton() {
       Let’s talk
     </a>
   );
+  */
+  return null;
 }

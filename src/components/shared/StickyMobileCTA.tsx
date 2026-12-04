@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { site } from "@/data/site";
+import { ArrowUpRight } from "lucide-react";
+// import { MessageCircle } from "lucide-react";
+// import { site } from "@/data/site";
 export function StickyMobileCTA() {
   const [visible, setVisible] = useState(false);
   const { pathname } = useLocation();
@@ -19,6 +20,7 @@ export function StickyMobileCTA() {
         Discuss Your Project
         <ArrowUpRight size={14} />
       </Link>
+      {/* WhatsApp contact is disabled at the owner's request.
       <a
         className="action action-secondary"
         href={site.whatsapp}
@@ -28,6 +30,7 @@ export function StickyMobileCTA() {
         <MessageCircle size={14} />
         WhatsApp us
       </a>
+      */}
     </div>
   );
 }

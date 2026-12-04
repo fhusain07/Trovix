@@ -1,4 +1,5 @@
-import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+// import { MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { site } from "@/data/site";
 import { PageIntro } from "@/components/shared/PageElements";
@@ -30,6 +31,7 @@ export default function Contact() {
               <a href={`mailto:${site.email}`}>{site.email}</a>
             </div>
           </div>
+          {/* WhatsApp contact is disabled at the owner's request.
           <div className="contact-method">
             <MessageCircle size={19} />
             <div>
@@ -39,6 +41,7 @@ export default function Contact() {
               </a>
             </div>
           </div>
+          */}
           <div className="contact-method">
             <MapPin size={19} />
             <div>
