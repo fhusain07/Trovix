@@ -1,239 +1,200 @@
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Code2,
-  Cloud,
-  Users,
-  AppWindow,
-  GraduationCap,
-  Workflow,
-  MessageCircle,
-  Zap,
-  Check,
-  Layers3,
-  Handshake,
-} from "lucide-react";
 import { Link } from "react-router-dom";
-import { services, technologies, differentiators } from "@/data/site";
-import { projects } from "@/data/portfolio";
+import { services, technologyGroups } from "@/data/site";
 import {
-  ActionLink,
-  FinalCTA,
-  SectionHeading,
-  TextLink,
-} from "@/components/shared/PageElements";
-import { ProductVisual } from "@/components/shared/ProductVisual";
+  featuredProjects,
+  engineeringExperience,
+  experienceNotice,
+} from "@/data/portfolio";
+import { ProductFeature } from "@/components/portfolio/ProductFeature";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { HowWeWork } from "@/components/sections/HowWeWork";
 import { FAQSection } from "@/components/sections/FAQSection";
-import { AmbientField } from "@/components/shared/AmbientField";
-import { ProgressiveImage } from "@/components/shared/ProgressiveImage";
-const icons = [
-  Code2,
-  Cloud,
-  Users,
-  AppWindow,
-  GraduationCap,
-  Workflow,
-  MessageCircle,
-  Zap,
-];
+import { ProjectConsultation } from "@/components/portfolio/ProjectConsultation";
 
+const serviceFocus = [
+  "custom-software-development",
+  "saas-development",
+  "enterprise-application-development",
+  "ai-integration",
+  "microservices-development",
+  "business-automation",
+];
 export default function Home() {
+  const featuredExperience = engineeringExperience.slice(0, 2);
   return (
-    <>
-      <section className="hero container">
-        <AmbientField variant="cosmic" />
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <span />
-            SOFTWARE, WITH A PURPOSE.
-          </p>
-          <h1>
-            <span className="hero-title-line">We Build Software</span>
-            <span className="hero-title-line">That Moves</span>
-            <span className="hero-title-line">
-              Businesses <span className="gold-text">Forward.</span>
-            </span>
-          </h1>
-          <p className="hero-description">
-            Custom software. Connected systems. Clearer possibilities.
-            <br className="desktop-break" /> We build SaaS platforms, CRM
-            systems, web applications,
-            <br className="desktop-break" /> and automation around the way your
-            business works.
-          </p>
-          <div className="hero-actions">
-            <ActionLink to="/contact">Discuss Your Project</ActionLink>
-            <ActionLink to="/portfolio" secondary>
-              Explore Our Work
-            </ActionLink>
-          </div>
-          <div className="hero-footnote">
-            <span className="status-dot" />
-            Direct collaboration. Thoughtful engineering.
-          </div>
-        </div>
-        <ProductVisual />
-        <a className="hero-scroll" href="#capabilities">
-          <ArrowDown size={14} />A little more about what we do
-        </a>
-      </section>
-      <section id="capabilities" className="capability-strip">
-        <div className="container">
+    <div className="corporate-home engineering-library">
+      <section className="container corporate-hero">
+        <div>
+          <p className="engagement-label">Trovix LLP · Nagpur, India</p>
+          <h1>Software product engineering for business operations</h1>
           <p>
-            CONSIDERED TOOLS.
-            <br />
-            <strong>DEPENDABLE FOUNDATIONS.</strong>
+            Custom software, SaaS and enterprise applications built around the
+            way your business works. We connect web and mobile experiences with
+            business systems, practical AI integrations and cloud services.
           </p>
-          <div>
-            {technologies.map((tech) => (
-              <Link to="/technologies" key={tech.name}>
-                <span className="tech-monogram">{tech.mark}</span>
-                {tech.name}
-              </Link>
-            ))}
+          <div className="product-actions">
+            <Link className="action action-primary" to="/contact">
+              Discuss Your Project
+            </Link>
+            <Link className="action action-secondary" to="/portfolio">
+              Explore Case Studies
+            </Link>
           </div>
         </div>
+        <aside aria-label="Ways to work with Trovix">
+          <Link to="/services/saas-development">
+            <h2>Build a software product</h2>
+            <p>
+              Scope the platform, user workflows and a practical first release.
+            </p>
+          </Link>
+          <Link to="/services/custom-software-development">
+            <h2>Connect business systems</h2>
+            <p>
+              Bring application data, communication and operational workflows
+              together.
+            </p>
+          </Link>
+          <Link to="/partners">
+            <h2>Extend your engineering team</h2>
+            <p>
+              Discuss white-label development, outsourcing and technical
+              collaboration.
+            </p>
+          </Link>
+        </aside>
       </section>
-      <section className="container section services-section">
-        <SectionHeading
-          eyebrow="WHAT WE BUILD"
-          title="Built for your business. Ready for what’s next."
-          description="From a single workflow to an entire platform, we turn complex challenges into software that makes sense."
-        >
-          <TextLink to="/services">Explore all services</TextLink>
-        </SectionHeading>
-        <div className="services-grid">
-          {services.map((service, i) => {
-            const Icon = icons[i];
-            return (
-              <Link
-                className="service-card"
-                key={service.slug}
-                to={`/services/${service.slug}`}
-              >
-                <div className="service-card-top">
-                  <span className="service-icon">
-                    <Icon size={23} strokeWidth={1.5} />
-                  </span>
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </div>
+      <section
+        className="container library-section"
+        aria-labelledby="home-services"
+      >
+        <div className="corporate-section-heading">
+          <div>
+            <h2 id="home-services">Software engineering services</h2>
+            <p>
+              From a focused application to a connected business platform,
+              architecture and delivery scope follow your requirements.
+            </p>
+          </div>
+          <Link className="inline-link" to="/services">
+            Explore all services
+          </Link>
+        </div>
+        <div className="corporate-services">
+          {serviceFocus
+            .map((slug) => services.find((service) => service.slug === slug))
+            .filter((service) => service !== undefined)
+            .map((service) => (
+              <Link key={service.slug} to={`/services/${service.slug}`}>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
-                <span className="card-link">
-                  Explore service <ArrowUpRight size={14} />
-                </span>
               </Link>
-            );
-          })}
+            ))}
         </div>
       </section>
-      <section className="work-section">
-        <div className="container section">
-          <SectionHeading
-            eyebrow="IDEAS MADE TANGIBLE"
-            title="Your next chapter, built with purpose."
-            description="Thoughtful interfaces. Connected workflows. Software that fits the people who use it."
-          >
-            <TextLink to="/portfolio">Explore our work</TextLink>
-          </SectionHeading>
-          {projects.length ? (
-            <div className="projects-grid">
-              {projects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
-              ))}
-            </div>
-          ) : (
-            <div className="portfolio-empty">
-              <ProgressiveImage
-                src="/images/portfolio-abstract.svg"
-                width="560"
-                height="300"
-                alt="Abstract illustration of connected application interfaces"
-                loading="lazy"
-              />
-              <div>
-                <p className="eyebrow">SOMETHING WORTH BUILDING</p>
-                <h3>
-                  Every useful system starts with a real business challenge.
-                </h3>
-                <p>
-                  We share project details only when publication is approved.
-                  Tell us what you’re building, and let’s explore the right
-                  technical approach.
-                </p>
-                <TextLink to="/contact">Let’s talk about your project</TextLink>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-      <section className="container section why-section">
-        <div>
-          <p className="eyebrow">
-            <span />
-            THE TROVIX APPROACH
-          </p>
-          <h2>
-            A technical partner.
-            <br />
-            An extension of
-            <br />
-            <span className="gold-text">your ambition.</span>
-          </h2>
-          <p className="section-description">
-            Good software takes more than good code. It takes clear
-            conversations, thoughtful decisions, and a shared understanding of
-            what success looks like.
-          </p>
-          <TextLink to="/about">Get to know Trovix</TextLink>
-          <div className="engineering-note">
-            <Layers3 size={24} />
-            <span>
-              Built with clarity.
-              <br />
-              <strong>Designed for the long run.</strong>
-            </span>
+      <section
+        className="container library-section"
+        aria-labelledby="home-products"
+      >
+        <div className="corporate-section-heading">
+          <div>
+            <h2 id="home-products">Our Products</h2>
+            <p>Software owned and developed under Trovix LLP.</p>
           </div>
+          <Link className="inline-link" to="/products">
+            Explore products
+          </Link>
         </div>
-        <div className="differentiators">
-          {differentiators.map(([title, text]) => (
-            <div key={title}>
-              <span>
-                <Check size={16} />
-              </span>
-              <div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            </div>
-          ))}
+        {featuredProjects.map((project) => (
+          <ProductFeature key={project.slug} project={project} />
+        ))}
+      </section>
+      <section
+        className="container library-section"
+        aria-labelledby="home-experience"
+      >
+        <div className="corporate-section-heading">
+          <div>
+            <h2 id="home-experience">Selected Engineering Experience</h2>
+            <p>{experienceNotice}</p>
+          </div>
+          <Link className="inline-link" to="/portfolio">
+            View the case study library
+          </Link>
+        </div>
+        {featuredExperience.length ? (
+          <div className="projects-grid">
+            {featuredExperience.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        ) : (
+          <div className="experience-context">
+            <h3>Business requirements and implementation decisions</h3>
+            <p>
+              Our public studies explain the workflows, application boundaries
+              and integration choices behind the work. Read the Campus
+              engineering study and selected backend implementation studies in
+              the library.
+            </p>
+            <Link className="inline-link" to="/portfolio">
+              Read Case Studies
+            </Link>
+          </div>
+        )}
+      </section>
+      <section
+        className="container library-section"
+        aria-labelledby="home-technologies"
+      >
+        <div className="corporate-section-heading">
+          <div>
+            <h2 id="home-technologies">Engineering capabilities</h2>
+            <p>
+              Technology choices reflect the product, its operating constraints
+              and the people maintaining it.
+            </p>
+          </div>
+          <Link className="inline-link" to="/technologies">
+            Explore technologies
+          </Link>
+        </div>
+        <div className="home-technology-areas">
+          {technologyGroups
+            .filter((group) =>
+              [
+                "Backend",
+                "Frontend",
+                "Mobile",
+                "Architecture",
+                "Cloud and delivery",
+                "AI and business integrations",
+              ].includes(group.title),
+            )
+            .map((group) => (
+              <article key={group.title}>
+                <h3>{group.title}</h3>
+                <p>{group.tools.slice(0, 4).join(" · ")}</p>
+              </article>
+            ))}
         </div>
       </section>
       <HowWeWork />
-      <section className="container partnership-banner">
-        <div className="partnership-symbol" aria-hidden="true">
-          <Handshake size={38} strokeWidth={1.3} />
-        </div>
+      <section className="container library-section corporate-partnership">
         <div>
-          <p className="eyebrow">FOR AMBITIOUS AGENCIES</p>
-          <h2>
-            Your vision. Our engineering.
-            <br />
-            One strong partnership.
-          </h2>
+          <h2>Engineering collaboration for agencies and product teams</h2>
           <p>
-            White-label development, project delivery, and technical
-            collaboration — shaped around your agency.
+            Discuss project outsourcing, white-label implementation or a scoped
+            technical engagement. Responsibilities, handover and delivery
+            milestones are agreed for the work.
           </p>
         </div>
-        <ActionLink to="/partners" secondary>
-          Explore a Partnership
-        </ActionLink>
+        <Link className="action action-secondary" to="/partners">
+          Explore agency partnerships
+        </Link>
       </section>
       <FAQSection />
-      <FinalCTA />
-    </>
+      <ProjectConsultation />
+    </div>
   );
 }

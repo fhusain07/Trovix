@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Projects from "./pages/Projects";
+import Products from "./pages/Products";
 import CaseStudy from "./pages/CaseStudy";
 import About from "./pages/About";
 import Technologies from "./pages/Technologies";
@@ -36,6 +37,7 @@ export function render(path: string): string {
             Services,
             ServiceDetail,
             Projects,
+            Products,
             CaseStudy,
             About,
             Technologies,

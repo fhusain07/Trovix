@@ -1,5 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import { projects } from "@/data/portfolio";
 import { CheckCircle2 } from "lucide-react";
 import { ButtonFeedback } from "@/components/shared/LoadingStates";
 import { FeedbackState } from "@/components/shared/FeedbackState";
@@ -27,9 +29,16 @@ interface Field {
 }
 export function InquiryForm({ kind }: { kind: InquiryKind }) {
   const isPartner = kind === "partnership";
+  const [searchParams] = useSearchParams();
+  const project = !isPartner
+    ? projects.find((item) => item.slug === searchParams.get("project"))
+    : undefined;
   const endpoint = approvedInquiryEndpoint(
     import.meta.env.VITE_INQUIRY_ENDPOINT,
   );
+  const whiteLabelInterest =
+    project?.section === "product" &&
+    searchParams.get("interest") === "white-label";
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error" | "draft"
@@ -262,7 +271,14 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
                   {field.required ? " *" : <span>(optional)</span>}
                 </label>
                 {field.options ? (
-                  <select {...props} defaultValue="">
+                  <select
+                    {...props}
+                    defaultValue={
+                      field.name === "service" && project
+                        ? "Custom Software Development"
+                        : ""
+                    }
+                  >
                     <option value="">
                       {field.required ? "Choose an option" : "Select if known"}
                     </option>
@@ -273,6 +289,11 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
                 ) : field.type === "textarea" ? (
                   <textarea
                     {...props}
+                    defaultValue={
+                      field.name === "message" && project
+                        ? `I'd like to discuss ${project.title}${whiteLabelInterest ? " and white-label requirements" : project.section === "product" ? " and a product demonstration" : " and a similar solution"}.\n\nOur requirements: `
+                        : undefined
+                    }
                     rows={field.name === "message" ? 5 : 3}
                     maxLength={field.maxLength}
                     placeholder={field.placeholder}

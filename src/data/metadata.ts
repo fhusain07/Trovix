@@ -1,5 +1,6 @@
 import { site, services } from "./site";
-import { projects } from "./portfolio";
+import { projects, products } from "./portfolio";
+import { retiredPaths } from "./routePolicy";
 import { logoAssets } from "@/theme/logoAssets";
 export interface PageMetadata {
   title: string;
@@ -11,14 +12,19 @@ export interface PageMetadata {
 }
 const basic = [
   [
+    "/products",
+    "Software Products | Trovix Campus School ERP | Trovix LLP",
+    "Explore Trovix Campus, Trovix LLP's school management product. Review academic, fee, communication, AI assistant and white-label capabilities and request a demo.",
+  ],
+  [
     "/campus",
     "School Management Software | Trovix Campus",
     "Explore Trovix Campus for student records, attendance, school fees and linked family access. See the workflows and request a school-focused demo.",
   ],
   [
     "/",
-    "Custom Software, SaaS & CRM Development | Trovix",
-    "Trovix builds custom software, SaaS applications, CRM systems, and business automation using React and .NET. Based in Nagpur, India.",
+    "Software Product Engineering & Technology Consulting | Trovix LLP",
+    "Trovix LLP builds custom software, SaaS and enterprise applications, connected CRM systems and AI integrations. Product engineering and technology consulting from India.",
   ],
   [
     "/services",
@@ -27,18 +33,18 @@ const basic = [
   ],
   [
     "/portfolio",
-    "Our Work & Project Portfolio | Trovix",
-    "Explore team-developed business platforms, backend services, academic projects, and clearly labeled website prototypes.",
+    "Engineering Case Studies | SaaS & Enterprise Software | Trovix LLP",
+    "Explore business challenges, implemented capabilities and engineering approaches across Trovix Campus and authorized software engineering studies.",
   ],
   [
     "/about",
-    "About Trovix | Software Development in Nagpur",
-    "Get to know Trovix: our engineering approach, custom software capabilities, development process, and technology stack.",
+    "About Trovix LLP | Product Engineering Company in India",
+    "Learn about Trovix LLP's software product engineering approach and leadership experience across SaaS, CRM, enterprise applications, AI integrations and cloud systems.",
   ],
   [
     "/technologies",
-    "Our Technology Stack | React, .NET & PostgreSQL | Trovix",
-    "How Trovix uses React, TypeScript, Vite, .NET Web API, PostgreSQL, Azure, and Docker to build business applications.",
+    "Engineering Capabilities | .NET, React & AI Integration | Trovix",
+    "Explore backend, web, mobile, architecture, data, messaging, cloud and AI integration capabilities for custom business software.",
   ],
   [
     "/partners",
@@ -97,12 +103,23 @@ export const publicPaths = [
 export const renderPaths = [
   ...publicPaths,
   ...Object.keys(aliases),
+  ...retiredPaths,
   "/thank-you",
   "/404",
 ];
 export function getPageMetadata(pathname: string): PageMetadata {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   const canonicalPath = aliases[path] ?? path;
+  if (retiredPaths.includes(path))
+    return {
+      title: "Case Study No Longer Available | Trovix",
+      description:
+        "This case study is no longer available. Explore current Trovix products and engineering studies or discuss your software requirements.",
+      canonical: site.url + path,
+      noindex: true,
+      image: site.url + "/branding/company/og-light.jpg",
+      imageAlt: "Trovix software development",
+    };
   const basicPage = basic.find(([key]) => key === canonicalPath);
   const service = services.find(
     (item) => "/services/" + item.slug === canonicalPath,
@@ -133,13 +150,17 @@ export function getPageMetadata(pathname: string): PageMetadata {
     noindex,
     image:
       site.url +
-      (canonicalPath === "/campus"
-        ? "/images/campus/social-card.png"
-        : "/branding/company/og-light.jpg"),
+      (canonicalPath === "/products"
+        ? "/images/editorial/campus-ecosystem-social.webp"
+        : canonicalPath === "/campus" || project?.section === "product"
+          ? "/images/campus/social-card.png"
+          : "/branding/company/og-light.jpg"),
     imageAlt:
-      canonicalPath === "/campus"
-        ? "Trovix Campus — school records, attendance and fees. Connected."
-        : "Trovix — custom software, SaaS and automation.",
+      canonicalPath === "/products"
+        ? "Conceptual illustration of connected school operations for Trovix Campus"
+        : canonicalPath === "/campus" || project?.section === "product"
+          ? "Trovix Campus — school records, attendance and fees. Connected."
+          : "Trovix — custom software, SaaS and automation.",
   };
 }
 export function getStructuredData(pathname: string) {
@@ -163,6 +184,25 @@ export function getStructuredData(pathname: string) {
     },
   };
   const graph: Record<string, unknown>[] = [organization];
+  if (path === "/products" || path === "/portfolio")
+    graph.push({
+      "@type": "CollectionPage",
+      name: path === "/products" ? "Trovix Products" : "Trovix Case Studies",
+      url: site.url + path,
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: (path === "/products" ? products : projects).map(
+          (item, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: item.title,
+            url:
+              site.url +
+              (path === "/products" ? "/campus" : "/portfolio/" + item.slug),
+          }),
+        ),
+      },
+    });
   if (path === "/campus")
     graph.push({
       "@type": "SoftwareApplication",
@@ -194,8 +234,14 @@ export function getStructuredData(pathname: string) {
           ? " Illustrative design study, not completed client work."
           : ""),
       url: site.url + path,
-      image: site.url + project.image,
-      creator: { "@id": organization["@id"] },
+      image:
+        site.url +
+        (project.conceptualImage?.src ||
+          project.image ||
+          "/branding/company/og-light.jpg"),
+      ...(project.section === "product"
+        ? { about: { "@id": site.url + "/campus#software" } }
+        : {}),
     });
   if (path !== "/" && path !== "/404") {
     const crumbs = [
@@ -205,7 +251,7 @@ export function getStructuredData(pathname: string) {
       crumbs.push({
         "@type": "ListItem",
         position: 2,
-        name: service ? "Services" : "Our Work",
+        name: service ? "Services" : "Case Studies",
         item: site.url + (service ? "/services" : "/portfolio"),
       });
     crumbs.push({

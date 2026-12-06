@@ -12,17 +12,20 @@ export default function About() {
     <>
       <PageIntro
         eyebrow="MEET TROVIX"
-        title="Thoughtful engineering. Practical business progress."
-        description="Trovix is a software and SaaS technology company based in Nagpur, India. We focus on custom applications, CRM systems, communication integrations, and business workflow automation."
+        title="Software development and product engineering"
+        description="Trovix LLP is a software development and product engineering company based in Nagpur, India. We help businesses plan and build custom applications, SaaS products and connected operational systems."
       />
       <section className="about-lead">
         <div className="container">
-          <h2>Software should make your work clearer.</h2>
+          <h2>Practical engineering experience</h2>
           <p>
-            We build around the way people work: the information they need, the
-            decisions they make, and the tasks that slow them down. Our approach
-            connects considered interfaces with dependable backend systems,
-            using React, .NET Web API, and PostgreSQL.
+            Our technical leadership brings hands-on experience across CRM
+            platforms, SaaS applications, enterprise software, AI integrations
+            and cloud infrastructure, including previous professional and
+            independent international engagements. That experience informs our
+            architecture, implementation and integration work. Each case study
+            identifies its engagement context separately from direct Trovix
+            work.
           </p>
         </div>
       </section>

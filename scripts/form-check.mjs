@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 const require = createRequire(import.meta.url);
+const previewBase = process.env.TROVIX_PREVIEW_URL ?? "http://127.0.0.1:4173";
 const {
   chromium,
 } = require("../node_modules/.cache/trovix-qa/node_modules/playwright");
@@ -65,7 +66,7 @@ reply = {
 await fill("project");
 await page.getByRole("button", { name: "Send Inquiry" }).click();
 await page
-  .getByText("We could not confirm your submission.", { exact: false })
+  .getByText("We couldn't confirm your submission.", { exact: false })
   .waitFor();
 assert.equal(await page.getByLabel("Full name *").inputValue(), "Alex Example");
 assert.equal(await page.getByText("Your inquiry was accepted.").count(), 0);
@@ -77,13 +78,13 @@ reply = {
 await fill("project");
 await page.getByRole("button", { name: "Send Inquiry" }).click();
 await page
-  .getByText("We could not confirm your submission.", { exact: false })
+  .getByText("We couldn't confirm your submission.", { exact: false })
   .waitFor();
 reply = { status: 200, contentType: "application/json", body: '{"ok":false}' };
 await fill("project");
 await page.getByRole("button", { name: "Send Inquiry" }).click();
 await page
-  .getByText("We could not confirm your submission.", { exact: false })
+  .getByText("We couldn't confirm your submission.", { exact: false })
   .waitFor();
 const beforeBot = calls;
 await fill("project");
@@ -93,7 +94,7 @@ await page.locator("[name=website_confirmation]").evaluate((element) => {
 await page.getByRole("button", { name: "Send Inquiry" }).click();
 assert.equal(calls, beforeBot, "Honeypot must not call a receiving service");
 assert.equal(await page.getByText("Your inquiry was accepted.").count(), 0);
-await page.goto("http://127.0.0.1:4173/services/saas-development");
+await page.goto(previewBase + "/services/saas-development");
 await page.getByRole("heading", { level: 1 }).waitFor();
 await page.getByRole("link", { name: "Discuss Your Project" }).first().click();
 await page.waitForURL("**/contact");
@@ -106,10 +107,17 @@ await page
 assert.ok((await page.title()).includes("Contact Trovix"));
 // Existing SPA hosts may return homepage HTML for deep routes. The client must
 // render the requested page without attempting to hydrate the wrong document.
-const fallbackHtml = await (await fetch('http://127.0.0.1:4173/')).text();
-await page.route('http://127.0.0.1:4173/services/saas-development', route => route.fulfill({ contentType: 'text/html', body: fallbackHtml }));
-await page.goto('http://127.0.0.1:4173/services/saas-development');
-await page.getByRole('heading', { level: 1, name: 'From product idea to a platform built to evolve.' }).waitFor();
+const fallbackHtml = await (await fetch(previewBase + "/")).text();
+await page.route(previewBase + "/services/saas-development", (route) =>
+  route.fulfill({ contentType: "text/html", body: fallbackHtml }),
+);
+await page.goto(previewBase + "/services/saas-development");
+await page
+  .getByRole("heading", {
+    level: 1,
+    name: "From product idea to a platform built to evolve.",
+  })
+  .waitFor();
 assert.equal(
   errors.length,
   0,
@@ -117,7 +125,7 @@ assert.equal(
 );
 const noJs = await browser.newContext({ javaScriptEnabled: false });
 const staticPage = await noJs.newPage();
-await staticPage.goto("http://127.0.0.1:4173/services/saas-development");
+await staticPage.goto(previewBase + "/services/saas-development");
 assert.equal(await staticPage.locator("h1").count(), 1);
 await browser.close();
 console.log(

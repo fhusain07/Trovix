@@ -5,6 +5,7 @@ const pages: RoutePages = {
   Services: lazy(() => import("@/pages/Services")),
   ServiceDetail: lazy(() => import("@/pages/ServiceDetail")),
   Projects: lazy(() => import("@/pages/Projects")),
+  Products: lazy(() => import("@/pages/Products")),
   CaseStudy: lazy(() => import("@/pages/CaseStudy")),
   About: lazy(() => import("@/pages/About")),
   Technologies: lazy(() => import("@/pages/Technologies")),

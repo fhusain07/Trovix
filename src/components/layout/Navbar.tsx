@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 import { BrandLogo } from "@/theme/BrandLogo";
 
 const navLinks = [
+  ["Home", "/"],
   ["Services", "/services"],
-  ["Our Work", "/portfolio"],
-  ["About", "/about"],
+  ["Products", "/products"],
+  ["Case Studies", "/portfolio"],
   ["Technologies", "/technologies"],
-  ["For Agencies", "/partners"],
+  ["About Us", "/about"],
+  ["Contact", "/contact"],
 ];
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -79,7 +81,7 @@ export function Navbar() {
         </Link>
         <nav className="desktop-navigation" aria-label="Main navigation">
           {navLinks.map(([label, to]) => (
-            <NavLink key={to} to={to}>
+            <NavLink key={to} to={to} end={to === "/"}>
               {label}
             </NavLink>
           ))}
@@ -99,10 +101,6 @@ export function Navbar() {
           >
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <Link to="/contact" className="header-cta">
-            Let’s Talk
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
           <button
             ref={toggle}
             type="button"
@@ -123,10 +121,14 @@ export function Navbar() {
           ref={panel}
           aria-label="Mobile navigation"
         >
-          {[...navLinks, ["Contact", "/contact"]].map(([label, to]) => (
-            <NavLink key={to} to={to} onClick={() => setIsOpen(false)}>
+          {navLinks.map(([label, to]) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === "/"}
+              onClick={() => setIsOpen(false)}
+            >
               {label}
-              <ArrowUpRight size={18} aria-hidden="true" />
             </NavLink>
           ))}
         </nav>

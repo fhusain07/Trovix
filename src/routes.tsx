@@ -1,5 +1,6 @@
-import type { ComponentType } from "react";
-import { Routes, Route } from "react-router-dom";
+import { useEffect, type ComponentType } from "react";
+import { Routes, Route, Link, useLocation } from "react-router-dom";
+import { isSupportedPathname } from "@/data/routePolicy";
 import { Layout } from "@/components/layout/Layout";
 import { ErrorBoundary } from "@/components/shared/ErrorBoundary";
 import NotFound from "@/NotFound";
@@ -11,6 +12,7 @@ export interface RoutePages {
   Services: ComponentType;
   ServiceDetail: ComponentType;
   Projects: ComponentType;
+  Products: ComponentType;
   CaseStudy: ComponentType;
   About: ComponentType;
   Technologies: ComponentType;
@@ -27,11 +29,14 @@ export interface RoutePages {
 
 // Shared by lazy client routes and eager build-time rendering.
 export function SiteRoutes({ pages }: { pages: RoutePages }) {
+  const { pathname } = useLocation();
+  if (!isSupportedPathname(pathname)) return <AddressLimit />;
   const {
     Home,
     Services,
     ServiceDetail,
     Projects,
+    Products,
     CaseStudy,
     About,
     Technologies,
@@ -53,6 +58,7 @@ export function SiteRoutes({ pages }: { pages: RoutePages }) {
           <Route path="services" element={<Services />} />
           <Route path="services/:slug" element={<ServiceDetail />} />
           <Route path="portfolio" element={<Projects />} />
+          <Route path="products" element={<Products />} />
           <Route path="portfolio/:slug" element={<CaseStudy />} />
           <Route path="projects" element={<Projects />} />
           <Route path="about" element={<About />} />
@@ -85,5 +91,31 @@ export function SiteRoutes({ pages }: { pages: RoutePages }) {
         </Route>
       </Routes>
     </ErrorBoundary>
+  );
+}
+
+function AddressLimit() {
+  useEffect(() => {
+    document.title = "Address Not Supported | Trovix";
+    document
+      .querySelector('meta[name="robots"]')
+      ?.setAttribute("content", "noindex, follow");
+  }, []);
+  return (
+    <main
+      id="main-content"
+      className="container library-intro engineering-library"
+    >
+      <h1>This address is too long.</h1>
+      <p>Please use a link from the website navigation to continue.</p>
+      <div className="product-actions">
+        <Link className="action action-primary" to="/">
+          Return to Trovix
+        </Link>
+        <Link className="action action-secondary" to="/contact">
+          Contact our team
+        </Link>
+      </div>
+    </main>
   );
 }

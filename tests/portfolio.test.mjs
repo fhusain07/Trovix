@@ -1,0 +1,240 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, readdir, access } from "node:fs/promises";
+import {
+  projects,
+  featuredProjects,
+  relatedProjects,
+  isPublicProject,
+} from "../src/data/portfolio.ts";
+import {
+  retiredPaths,
+  isSupportedPathname,
+  MAX_PATHNAME_LENGTH,
+} from "../src/data/routePolicy.ts";
+import { services } from "../src/data/site.ts";
+
+test("public project records have unique routes, approved content and valid service relationships", () => {
+  assert.equal(
+    isSupportedPathname("/" + "/".repeat(MAX_PATHNAME_LENGTH) + "x"),
+    false,
+  );
+  assert.equal(
+    isSupportedPathname("/portfolio/school-management-platform"),
+    true,
+  );
+  for (const publication of ["draft", "anonymized-pending-approval"])
+    assert.equal(isPublicProject({ ...projects[0], publication }), false);
+  assert.equal(
+    isPublicProject({
+      ...projects[0],
+      approval: { ...projects[0].approval, publicContentApproved: false },
+    }),
+    false,
+  );
+  assert.equal(
+    new Set(projects.map((project) => project.slug)).size,
+    projects.length,
+  );
+  for (const project of projects) {
+    assert.match(project.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.equal(project.publication, "approved");
+    assert.equal(project.approval.publicContentApproved, true);
+    for (const field of [
+      "title",
+      "description",
+      "challenge",
+      "solution",
+      "architecture",
+      "validation",
+      "engagementType",
+      "section",
+    ])
+      assert.ok(project[field]?.trim(), `${project.slug}: ${field}`);
+    if (project.liveUrl)
+      assert.equal(new URL(project.liveUrl).protocol, "https:");
+    assert.ok(project.features.length >= 3 && project.stack.length >= 3);
+    for (const slug of project.relatedServices)
+      assert.ok(
+        services.some((service) => service.slug === slug),
+        `Missing service: ${slug}`,
+      );
+  }
+  assert.deepEqual(
+    featuredProjects.map((project) => project.title),
+    ["Trovix Campus"],
+  );
+  assert.equal(relatedProjects("saas-development")[0].title, "Trovix Campus");
+  assert.equal(relatedProjects("meta-lead-ads").length, 0);
+});
+
+test("showcase and related services use approved products, with scoped contact context", async () => {
+  const home = await readFile("dist/index.html", "utf8");
+  const library = await readFile("dist/portfolio/index.html", "utf8");
+  assert.ok(home.includes('href="/portfolio/school-management-platform"'));
+  assert.ok(
+    home.includes('href="/contact?project=school-management-platform"'),
+  );
+  assert.ok(library.includes("<h1>Case Studies</h1>"));
+  assert.ok(library.includes("Additional Engineering Work"));
+  assert.ok(!library.includes("Screenshot not supplied"));
+  assert.ok(
+    !library.includes("Selected Engineering Experience</h2>"),
+    "Empty experience section should remain hidden",
+  );
+  for (const path of retiredPaths) {
+    assert.ok(!home.includes(`href="${path}"`));
+    assert.ok(!library.includes(`href="${path}"`));
+  }
+  const study = await readFile(
+    "dist/portfolio/school-management-platform/index.html",
+    "utf8",
+  );
+  for (const text of [
+    "The Challenge",
+    "The Solution",
+    "Engineering Approach",
+    "Technology Stack",
+    "White-label",
+    "read-only",
+    "Logical architecture illustration",
+    "Engineering validation",
+  ])
+    assert.ok(study.includes(text), text);
+  assert.ok(study.includes("does not cancel receipts"));
+  for (const slug of projects[0].relatedServices) {
+    const html = await readFile(`dist/services/${slug}/index.html`, "utf8");
+    assert.ok(html.includes('href="/portfolio/school-management-platform"'));
+  }
+  const schema = JSON.parse(
+    study.match(/id="page-schema">(.*?)<\/script>/s)[1],
+  );
+  assert.ok(
+    schema["@graph"].find((item) => item["@type"] === "CreativeWork").about,
+  );
+});
+
+test("retired routes return removal content and stay out of the sitemap; host policy preserves URLs", async () => {
+  const sitemap = await readFile("dist/sitemap.xml", "utf8");
+  const config = JSON.parse(await readFile("vercel.json", "utf8"));
+  assert.ok(
+    config.routes.some(
+      (route) =>
+        route.status === 301 && route.headers?.Location === "/portfolio",
+    ),
+  );
+  for (const path of retiredPaths) {
+    const html = await readFile(`dist${path}/index.html`, "utf8");
+    assert.ok(html.includes("This case study is no longer available."));
+    assert.ok(html.includes('name="robots" content="noindex, follow"'));
+    assert.ok(!sitemap.includes(path));
+    assert.ok(
+      config.routes.some(
+        (route) =>
+          route.status === 410 && new RegExp(`^${route.src}$`).test(path),
+      ),
+    );
+  }
+});
+
+test("unapproved named studies and evidence never enter public assets or generated HTML", async () => {
+  const texts = [];
+  const privateMarkers = process.env.TROVIX_DISCLOSURE_MARKERS
+    ? JSON.parse(await readFile(process.env.TROVIX_DISCLOSURE_MARKERS, "utf8"))
+    : [];
+  async function inspect(directory) {
+    for (const file of await readdir(directory, { withFileTypes: true })) {
+      const path = `${directory}/${file.name}`;
+      if (file.isDirectory()) await inspect(path);
+      else if (/\.(html|js|json|xml|svg|txt|map)$/.test(file.name))
+        texts.push([path, await readFile(path, "utf8")]);
+    }
+  }
+  await inspect("dist");
+  for (const [path, content] of texts)
+    for (const marker of [
+      /MASTER_ENGINEERING_EVIDENCE/,
+      /career-evidence/i,
+      /trovix-private-review/i,
+      /2857|2,857/,
+      /PRIVATE DRAFT/,
+      /(?:C:\\sms|C:\/sms)/i,
+    ])
+      assert.ok(!marker.test(content), `${path}: ${marker}`);
+  for (const [path, content] of texts)
+    for (const marker of privateMarkers)
+      assert.ok(
+        !content.toLowerCase().includes(marker.toLowerCase()),
+        `${path}: restricted identifier found`,
+      );
+  for (const slug of [
+    "crm-marketing-automation",
+    "ai-business-communication",
+    "crm-cloud-telephony",
+    "enterprise-hr-management",
+  ])
+    await assert.rejects(access(`dist/portfolio/${slug}`));
+});
+
+test("Products and Case Studies have separate purposes and shared navigation", async () => {
+  const productsHtml = await readFile("dist/products/index.html", "utf8");
+  const caseHtml = await readFile("dist/portfolio/index.html", "utf8");
+  const home = await readFile("dist/index.html", "utf8");
+  for (const html of [productsHtml, caseHtml, home]) {
+    for (const [label, path] of [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Products", "/products"],
+      ["Case Studies", "/portfolio"],
+      ["Technologies", "/technologies"],
+      ["About Us", "/about"],
+      ["Contact", "/contact"],
+    ]) {
+      assert.ok(html.includes(`href="${path}"`), label + ": " + path);
+    }
+    assert.ok(!html.includes(">Our Work</a>"));
+  }
+  assert.ok(productsHtml.includes("<h1>Our Products</h1>"));
+  assert.ok(productsHtml.includes("AI-Powered School Management Software"));
+  assert.ok(productsHtml.includes("Discuss White-Label Requirements"));
+  assert.ok(productsHtml.includes("https://campus.trovixtech.com/"));
+  assert.ok(
+    productsHtml.includes("Conceptual illustration") ||
+      productsHtml.includes("conceptual illustration"),
+  );
+  assert.ok(!productsHtml.includes("Product Catalogue API"));
+  assert.ok(!caseHtml.includes('<h2 id="our-products">Our Products</h2>'));
+  assert.ok(
+    caseHtml.includes("previous professional and independent engagements"),
+  );
+  assert.ok(
+    home.includes("Software product engineering for business operations"),
+  );
+  assert.ok(!home.includes('class="product-window'));
+  const productCanonical = productsHtml.match(
+    /rel="canonical" href="([^"]+)"/,
+  )[1];
+  const caseCanonical = caseHtml.match(/rel="canonical" href="([^"]+)"/)[1];
+  assert.notEqual(productCanonical, caseCanonical);
+  const sitemap = await readFile("dist/sitemap.xml", "utf8");
+  assert.ok(sitemap.includes("https://www.trovixtech.com/products</loc>"));
+});
+
+test("self-hosted fonts and public conceptual imagery are local and optimized", async () => {
+  const html = await readFile("dist/products/index.html", "utf8");
+  assert.ok(!html.includes("fonts.googleapis.com"));
+  assert.ok(html.includes("/fonts/inter-400-600.woff2"));
+  await access("dist/fonts/inter-OFL.txt");
+  await access("dist/fonts/space-grotesk-OFL.txt");
+  assert.ok(html.includes("srcSet=") || html.includes("srcset="));
+  const assets = await readdir("dist/images/editorial");
+  assert.deepEqual(
+    assets.sort(),
+    [
+      "campus-ecosystem-400.webp",
+      "campus-ecosystem-800.webp",
+      "campus-ecosystem-1600.webp",
+      "campus-ecosystem-social.webp",
+    ].sort(),
+  );
+});

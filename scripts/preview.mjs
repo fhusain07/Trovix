@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
+import { retiredPaths } from "../src/data/routePolicy.ts";
 
 // Local static QA only. Serve generated route directories before SPA fallbacks.
 const args = process.argv.slice(2);
@@ -10,6 +11,8 @@ const port = Number(value("--port", "4173"));
 const host = value("--host", "127.0.0.1");
 const root = resolve("dist");
 const mime = {
+  ".woff2": "font/woff2",
+  ".webp": "image/webp",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -24,6 +27,10 @@ const server = createServer(async (request, response) => {
     const pathname = decodeURIComponent(
       new URL(request.url, "http://localhost").pathname,
     );
+    if (/^\/projects\/?$/.test(pathname)) {
+      response.writeHead(301, { Location: "/portfolio" }).end();
+      return;
+    }
     let file = resolve(root, "." + pathname);
     if (file !== root && !file.startsWith(root + sep)) {
       response.writeHead(403).end();
@@ -34,7 +41,9 @@ const server = createServer(async (request, response) => {
       file = resolve(file, "index.html");
       info = await stat(file).catch(() => null);
     }
-    let status = 200;
+    let status = retiredPaths.includes(pathname.replace(/\/+$/, ""))
+      ? 410
+      : 200;
     if (!info?.isFile()) {
       file = resolve(root, "404.html");
       status = 404;

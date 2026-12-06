@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/fonts.css";
 @import "./theme/theme.css";
 @import "./styles/agency.css";
 @import "./styles/motion.css";
@@ -6,6 +7,8 @@
 @import "./styles/cosmic.css";
 @import "./styles/theme-transition.css";
 @import "./styles/feedback.css";
+@import "./styles/portfolio.css";
+@import "./styles/corporate.css";
 @config "../tailwind.config.js";
 
 @layer base {

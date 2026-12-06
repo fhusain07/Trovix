@@ -1,5 +1,15 @@
 {
   "routes": [
+    {
+      "src": "/projects/?",
+      "status": 301,
+      "headers": { "Location": "/portfolio" }
+    },
+    {
+      "src": "/portfolio/(queue-management-system|printing-website|scrap-pickup-booking|movie-ticket-scaffold|school-product-website|hr-management-platform|sales-calling-crm)/?",
+      "dest": "/portfolio/$1/index.html",
+      "status": 410
+    },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]

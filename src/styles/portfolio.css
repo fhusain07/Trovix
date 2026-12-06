@@ -1,0 +1,392 @@
+.engineering-library {
+  font-size: 1rem;
+}
+.engineering-library .filter-chip,
+.engineering-library .technology-filter,
+.engineering-library .technology-filter select {
+  font-size: 0.875rem;
+}
+.engineering-library .result-count {
+  font-size: 0.875rem;
+}
+.library-filters .portfolio-filters {
+  flex-wrap: wrap;
+}
+.library-filters .technology-filter {
+  flex-wrap: wrap;
+}
+.library-filters .technology-filter select {
+  max-width: 100%;
+}
+.library-intro {
+  padding-block: 2rem 2.5rem;
+}
+.library-intro .breadcrumbs {
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
+.library-intro h1 {
+  max-width: 54rem;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+.library-intro > p {
+  max-width: 52rem;
+  margin-top: 1.25rem;
+  color: var(--agency-muted);
+  line-height: 1.8;
+}
+.library-section {
+  padding-block: 2rem 3rem;
+}
+.library-heading {
+  margin-bottom: 1.5rem;
+  max-width: 54rem;
+}
+.library-heading h2 {
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  line-height: 1.3;
+}
+.library-heading p {
+  color: var(--agency-muted);
+  margin-top: 0.75rem;
+}
+.product-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--agency-line);
+  border-radius: 0.75rem;
+  background: var(--agency-surface);
+  overflow: hidden;
+}
+.product-feature-copy {
+  padding: 2rem;
+}
+.engagement-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--agency-gold);
+  margin-bottom: 0.5rem;
+}
+.product-feature h3 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+.product-feature-copy > p:not(.engagement-label) {
+  color: var(--agency-muted);
+}
+.product-highlights {
+  padding-left: 1.2rem;
+  margin-block: 1.25rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.availability-note {
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.product-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-block: 1.5rem;
+}
+.engineering-library .action,
+.project-consultation .action {
+  font-size: 0.875rem;
+  min-height: 2.75rem;
+}
+.product-feature .inline-link {
+  font-size: 0.875rem;
+}
+.product-feature figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem;
+  gap: 1rem;
+  min-width: 0;
+  border-left: 1px solid var(--agency-line);
+  background: var(--agency-bg);
+}
+.product-feature figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--agency-line);
+  border-radius: 0.35rem;
+}
+.product-feature figcaption,
+.engineering-library .case-image figcaption,
+.logical-architecture figcaption {
+  color: var(--agency-muted);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.additional-work-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.project-typographic-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 13rem;
+  gap: 0.8rem;
+  padding: 1.75rem;
+  color: var(--agency-text);
+  background: var(--agency-surface);
+  border: 1px solid var(--agency-line);
+}
+.project-blue .project-typographic-cover {
+  border-left: 4px solid var(--agency-gold);
+}
+.project-sage .project-typographic-cover {
+  border-bottom: 4px solid var(--agency-gold);
+}
+.project-typographic-cover strong {
+  font-size: 1.4rem;
+}
+.project-typographic-cover > span,
+.project-typographic-cover small {
+  color: var(--agency-muted);
+  font-size: 0.875rem;
+}
+.engineering-library .project-meta {
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+}
+.engineering-library .demo-badge {
+  font-size: 0.875rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.engineering-library .project-card p {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.engineering-library .project-card h3 {
+  font-size: 1.5rem;
+}
+.project-card-capabilities {
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.5rem;
+  color: var(--agency-muted);
+  margin-block: 1rem;
+}
+.engineering-library .tags span {
+  font-size: 0.875rem;
+}
+.case-study-link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+.capability-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--agency-line);
+}
+.capability-links > a {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--agency-line);
+}
+.capability-links > a:hover strong {
+  color: var(--agency-gold);
+}
+.capability-links span {
+  color: var(--agency-muted);
+  font-size: 0.9375rem;
+}
+.ai-capability-note {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--agency-line);
+  border-radius: 0.5rem;
+}
+.ai-capability-note h3 {
+  font-size: 1.25rem;
+}
+.ai-capability-note p {
+  color: var(--agency-muted);
+  margin-block: 0.75rem;
+}
+.project-consultation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  border-top: 1px solid var(--agency-line);
+  padding-block: 2.5rem;
+  margin-top: 1rem;
+}
+.project-consultation h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.project-consultation p {
+  max-width: 43rem;
+  color: var(--agency-muted);
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+.project-consultation > a {
+  flex-shrink: 0;
+}
+.case-study-intro .engagement-label {
+  color: var(--agency-gold);
+}
+.case-study-intro .engagement-context {
+  font-size: 0.9375rem;
+}
+.library-case-body {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 3.5rem;
+  padding-block: 3rem;
+}
+.library-case-body aside h2 {
+  font-size: 1rem;
+}
+.library-case-body aside ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: var(--agency-muted);
+}
+.library-case-body aside a:hover {
+  color: var(--agency-gold);
+}
+.library-narrative {
+  max-width: 52rem;
+  min-width: 0;
+}
+.library-narrative > section {
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 7rem;
+}
+.library-narrative h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+.library-narrative h3 {
+  font-size: 1.2rem;
+  margin-block: 1.5rem 0.75rem;
+}
+.library-narrative p,
+.library-narrative ul {
+  color: var(--agency-muted);
+  line-height: 1.85;
+}
+.library-narrative p + p {
+  margin-top: 1rem;
+}
+.library-narrative ul {
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.logical-architecture {
+  margin-top: 1.5rem;
+  border: 1px solid var(--agency-line);
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+}
+.logical-architecture h3 {
+  margin-top: 0;
+}
+.logical-architecture ol {
+  list-style: none;
+  padding: 0;
+  margin-block: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.logical-architecture li {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem;
+  background: var(--agency-surface);
+  border-left: 2px solid var(--agency-gold);
+}
+.logical-architecture li span {
+  font-size: 0.9375rem;
+  color: var(--agency-muted);
+}
+.technology-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.technology-group {
+  border-top: 1px solid var(--agency-line);
+  padding: 1.5rem 0;
+}
+.technology-group h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+.technology-group p {
+  color: var(--agency-muted);
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+.technology-group .tags span {
+  font-size: 0.875rem;
+}
+@media (max-width: 900px) {
+  .product-feature {
+    grid-template-columns: 1fr;
+  }
+  .product-feature figure {
+    border-left: 0;
+    border-top: 1px solid var(--agency-line);
+  }
+  .library-case-body {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .library-case-body aside ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
+  .project-consultation {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 600px) {
+  .product-feature-copy {
+    padding: 1.25rem;
+  }
+  .product-feature figure {
+    padding: 1rem;
+  }
+  .additional-work-grid,
+  .capability-links,
+  .technology-groups {
+    grid-template-columns: 1fr;
+  }
+  .library-intro {
+    padding-block: 1.5rem 1rem;
+  }
+  .library-section {
+    padding-block: 1.5rem;
+  }
+  .library-case-body {
+    padding-block: 2rem;
+  }
+  .product-actions > .action {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}

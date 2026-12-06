@@ -11,6 +11,8 @@ import {
 import { FAQSection } from "@/components/sections/FAQSection";
 import { HowWeWork } from "@/components/sections/HowWeWork";
 import { AmbientField } from "@/components/shared/AmbientField";
+import { relatedProjects } from "@/data/portfolio";
+import { ProjectCard } from "@/components/portfolio/ProjectCard";
 export function ServicePageTemplate({ service }: { service: Service }) {
   return (
     <>
@@ -101,11 +103,16 @@ export function ServicePageTemplate({ service }: { service: Service }) {
       <section className="container section">
         <SectionHeading
           eyebrow="RELATED WORK"
-          title="See the thinking behind the interfaces."
-          description="We publish case studies when the source evidence and publication permissions are approved. Discuss your requirements with us to explore a relevant technical approach."
+          title="Related products and engineering experience"
+          description="Explore the business requirements and implementation approach. Each study identifies its product or engagement context."
         >
           <TextLink to="/portfolio">Explore our portfolio</TextLink>
         </SectionHeading>
+        <div className="projects-grid engineering-library">
+          {relatedProjects(service.slug).map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
       </section>
       <FAQSection faqs={service.faqs} />
       <FinalCTA />

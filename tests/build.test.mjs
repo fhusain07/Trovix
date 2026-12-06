@@ -43,7 +43,11 @@ test("every sitemap route has meaningful prerendered content and unique metadata
     for (const match of html.matchAll(
       /<a\b[^>]*href="(\/[^"#]*)(?:#[^"]*)?"/g,
     )) {
-      const targetPath = match[1].replace(/\/+$/, "") || "/";
+      const targetPath =
+        new URL(
+          match[1].replaceAll("&amp;", "&"),
+          "https://www.trovixtech.com",
+        ).pathname.replace(/\/+$/, "") || "/";
       await access(
         /\.(?:webp|png|jpe?g|svg|avif)$/.test(targetPath)
           ? "dist" + targetPath

@@ -12,8 +12,8 @@ export default function Services() {
     <>
       <PageIntro
         eyebrow="WHAT WE BUILD"
-        title="Software that fits your business. And helps it grow."
-        description="Custom applications, connected workflows, and practical integrations. Start with the problem you need to solve; we’ll help define the right system."
+        title="Software engineering and technology services"
+        description="Custom applications, SaaS product engineering, enterprise systems, AI integration and backend architecture. Start with the business problem; we can discuss the scope and implementation approach."
       >
         <div className="hero-actions">
           <ActionLink to="/contact">Discuss Your Project</ActionLink>

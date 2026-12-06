@@ -92,12 +92,17 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       .forEach((link) => {
         link.href = `/branding/company/${theme}/${link.dataset.themeIcon}`;
       });
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute(
-        "content",
-        getComputedStyle(document.body).backgroundColor,
-      );
+    // Browser chrome can follow after paint; avoid a synchronous body-style read
+    // in the hydration layout effect after changing class-based theme tokens.
+    const timer = window.setTimeout(() => {
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute(
+          "content",
+          getComputedStyle(document.body).backgroundColor,
+        );
+    }, 0);
+    return () => clearTimeout(timer);
   }, [theme]);
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

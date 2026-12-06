@@ -37,19 +37,20 @@ npm run preview
 
 The development and build scripts explicitly select the existing `vite.config.ts` because an ignored, older `vite.config.js` may exist locally. No hosting configuration or production environment was changed.
 
-The build renders 35 HTML pages, including ten approved portfolio case studies, using the existing React routes, then adds page metadata, JSON-LD, and a sitemap. Existing URLs remain available; legacy aliases canonicalize to the primary route. The local preview serves each generated route directly. Hosting should serve generated files before the existing SPA fallback. Unknown-path HTTP status behavior depends on the unchanged hosting configuration.
+The build renders 40 HTML pages: 27 indexable pages, four legacy aliases, seven case-study removal pages, the thank-you page and 404. Three public case studies share centralized typed content. The Campus engineering case study retains `/portfolio/school-management-platform`; `/campus` remains the product page. `/projects` permanently redirects to `/portfolio` in Vercel and local preview. Seven retired studies return 410 with a helpful removal page. Retired entries are absent from the sitemap and navigation. Existing legal aliases retain canonical/noindex behavior.
 
 ## Content and approval
 
-- `src/data/site.ts`: company contact details, eight services, technologies, and process.
-- `src/data/portfolio.ts`: typed portfolio schema and explicitly approved public entries.
-- `src/data/metadata.ts`: route metadata, canonical URLs, sitemap scope, and schema.
-- `/__review/portfolio`: development-only draft review, excluded from production.
-- `.trovix-review/`: ignored local repository inventory, private drafts, illustrations, and QA evidence.
+- `src/data/site.ts`: company contact details, eleven service definitions, grouped technology capabilities and process.
+- `src/data/portfolio.ts`: approved public project data, engagement classification, showcase grouping, related services and case-study sections.
+- `src/data/routePolicy.ts`: retired project paths, shared by metadata and local preview.
+- `src/data/metadata.ts`: route metadata, canonical URLs, sitemap scope and schema.
+- `docs/archive/portfolio-2026-10.json`: previous public summaries, retained for source history and excluded from runtime imports.
+- `/__review/portfolio`: the existing development-only review; excluded from production.
 
-The website owner approved ten sanitized public portfolio summaries on 2026-10-17. The original source audits and review records remain private. Entries stay brief: summary, key features, core stack, and team contribution. The academic queue screenshot is public; the operational school screenshot remains private. Missing images show a text placeholder. Concept/demo studies are hidden. Team participation is user-confirmed across authorized repositories, independently of commit identities. Direct Trovix delivery, client IP ownership, confidentiality, and publication permission remain separate.
+Navigation separates Products (`/products`) from Case Studies (the established `/portfolio` URL). The public showcase separates Trovix-owned products from previous engineering experience. Campus is the only owned product; its product overview links to the existing `/campus` page and engineering study. The case-study library leads with business requirements and implemented solutions, with two previously approved API studies kept secondary. Category and technology filters remain available. Third-party case studies requiring new disclosure permission are prepared outside this repository and are never imported, served as review routes or copied into public assets. Their names, content, architecture and visuals require explicit approval, including any anonymized version. Empty experience sections stay hidden. The existing School Product Website variant is retired without assuming it belongs to Campus.
 
-The original eleven repository reviews are supplemented by nine local repositories grouped into four additional drafts. Related components share one project; duplicate checkouts, libraries, and tests do not add portfolio entries. Eligible source inventories and detailed evidence remain in the private audit. Authenticated GitHub discovery is still unavailable, so this is not a complete account-wide inventory. See [portfolio workflow](docs/portfolio-workflow.md).
+Historical product test counts remain outside public content pending disclosure approval. Release/feature availability is qualified; no customer, revenue, production capacity or compliance outcomes are inferred from source review. See [portfolio workflow](docs/portfolio-workflow.md).
 
 ## Inquiry forms
 
@@ -68,10 +69,31 @@ npm install --prefix node_modules/.cache/trovix-qa --no-save --package-lock=fals
 node scripts/browser-check.mjs
 ```
 
-The browser script expects the development server at `127.0.0.1:5173` and installed Chrome. It checks 11 routes across five viewport sizes, navigation, keyboard behavior, draft filters, email fallback, runtime errors, and WCAG A/AA rules through axe. It also exports the original SVG social card as `public/og-image.png`.
+The legacy browser script expects the development server at `127.0.0.1:5173`. The focused production showcase verification uses installed Chrome and the same isolated QA dependencies:
 
-`scripts/form-check.mjs` expects production preview on port 4173 and a second local Vite process on port 5174 with the process-local test endpoint `VITE_INQUIRY_ENDPOINT=/api/inquiry-test`. It intercepts every inquiry request and verifies accepted responses, error states, HTML fallbacks, negative acknowledgements, and spam handling. It also checks production navigation, hydration, and content with JavaScript disabled. No test inquiries are sent externally.
+```sh
+npm run preview -- --port 4175
+node scripts/portfolio-browser-check.mjs <local-artifact-directory>
+```
+
+It checks thirteen routes at 1440, 1024, 768, 390 and 320 px; captures actual desktop/mobile images; tests filters, contact context, keyboard/menu behavior, 301/410/404 policies, JavaScript-free content, runtime errors and representative axe WCAG A/AA rules in both themes. `TROVIX_PREVIEW_URL` overrides its default `http://127.0.0.1:4175`.
+
+Case-study contact links pass only an allowlisted public project slug. Recognized slugs prefill editable inquiry text and service selection; unknown values are ignored. The existing email draft/optional endpoint contract is unchanged.
+
+`scripts/form-check.mjs` expects production preview on port 4173 and a second local Vite process on port 5174 with the process-local test endpoint `VITE_INQUIRY_ENDPOINT=/api/inquiry-test`. It intercepts every inquiry request and verifies accepted responses, error states, HTML fallbacks, negative acknowledgements, and spam handling. It also checks production navigation, hydration, and content with JavaScript disabled. Set `TROVIX_PREVIEW_URL` if preview uses a port other than 4173. No test inquiries are sent externally.
 
 Original draft illustrations can be regenerated with `node scripts/create-visuals.mjs`. Phase reports and verification limits are recorded in [upgrade progress](docs/upgrade-progress.md).
 
-Publication and push were explicitly authorized on 2026-10-17. The existing GitHub main branch is connected to Vercel production. Public portfolio: `https://www.trovixtech.com/portfolio`. `/__review/portfolio` is development-only.
+The December 2026 showcase upgrade is local review work. No commit, push or deployment is authorized for this change. The existing GitHub main branch remains connected to Vercel production; hosting route changes are prepared locally for a later approved deployment. Public portfolio: `https://www.trovixtech.com/portfolio`. `/__review/portfolio` remains development-only.
+
+## Corporate refinement and visual assets
+
+The homepage presents product engineering, enterprise applications, business systems, AI integration and technical collaboration without invented scale or customer claims. About distinguishes leadership experience from the company's history. Dedicated AI integration, enterprise application and microservices/backend service pages provide requirements, scope, approach and FAQs; related links select only approved case studies.
+
+`public/images/editorial/campus-ecosystem-{400,800,1600}.webp` and its social crop are original AI-generated conceptual visuals, visibly identified as illustrations. The source screenshots on `/campus` and its engineering study remain available with their synthetic-data captions. Four other case-study visuals and deterministic diagrams are private and excluded from the public repository/build. Original public API covers remain typographic engineering-study covers. No third-party logo, branded screenshot, domain or client identity is introduced.
+
+Inter and Space Grotesk are self-hosted in `public/fonts/` with SIL Open Font License files. Existing family names, weights and branding remain in place. Preloaded WOFF2 assets remove the external Google Fonts stylesheet request. Editorial routes use visible static content instead of scroll-reveal measurements. Browser theme-color synchronization follows the hydration layout effect without a synchronous body-style read there.
+
+Compatible security maintenance updates React Router DOM within v6, Vite within v7 and ESLint within v9. Selected transitive lock entries were regenerated within the existing parent ranges. The sole package-manager lockfile remains `yarn.lock`; frozen-lock installation is part of validation. No forced major upgrade was made. Remaining advisories and exposure analysis are kept in the private verification report. `src/data/routePolicy.ts` bounds browser path length before route matching; excessively long paths receive an accessible noindex error page. This reduces the long-path attack surface without claiming the underlying router advisory is patched.
+
+For repeatable local Lighthouse checks, use the cached/installed Lighthouse CLI and production preview, then run `scripts/performance-check.mjs <private-output-directory> <phase>` with `TROVIX_LIGHTHOUSE_CLI` set to its CLI entry path. The script collects three sequential runs per mode with identical configuration. `TROVIX_BUNDLE_REPORT` can point to a private JSON file during a build to record the actual browser dependency inventory. Neither report is emitted into public output by default.

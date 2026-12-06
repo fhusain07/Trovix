@@ -10,8 +10,7 @@ export const site = {
 
 export const campusLinks = {
   webLogin: "https://campus.trovixtech.com/",
-  androidApp:
-    "https://play.google.com/store/apps/details?id=com.trovix.sms",
+  androidApp: "https://play.google.com/store/apps/details?id=com.trovix.sms",
 };
 
 export const technologies = [
@@ -67,6 +66,73 @@ export const technologies = [
     category: "Cloud & DevOps",
     use: "Consistent application environments from development to deployment.",
     application: "Containerized services and repeatable delivery workflows.",
+  },
+];
+
+export const technologyGroups = [
+  {
+    title: "Backend",
+    tools: ["C#", "ASP.NET Core / .NET", "EF Core", "Dapper"],
+    description:
+      "Business APIs, transactional workflows and application data access.",
+  },
+  {
+    title: "Frontend",
+    tools: ["React", "TypeScript", "Next.js", "Vite"],
+    description:
+      "Business workspaces, customer portals and maintainable web interfaces.",
+  },
+  {
+    title: "Mobile",
+    tools: ["React Native", "Expo"],
+    description:
+      "Companion mobile applications. Device support and release scope are agreed for each product.",
+  },
+  {
+    title: "Architecture",
+    tools: [
+      "Modular Monolith",
+      "Microservices-oriented systems",
+      "Clean Architecture",
+      "DDD",
+      "CQRS",
+      "API gateway patterns",
+    ],
+    description:
+      "Module and service boundaries chosen around business responsibilities, deployment needs and maintenance costs.",
+  },
+  {
+    title: "Databases and caching",
+    tools: ["PostgreSQL", "SQL Server", "Redis"],
+    description:
+      "Relational business data, transaction handling, reporting and application caching.",
+  },
+  {
+    title: "Messaging and background processing",
+    tools: ["RabbitMQ", "MassTransit", "SignalR", "Hangfire"],
+    description:
+      "Asynchronous service communication, scheduled processing and real-time application updates.",
+  },
+  {
+    title: "Cloud and delivery",
+    tools: ["Azure", "AWS", "Docker", "GitHub Actions", "Nginx"],
+    description:
+      "Container packaging, automated validation, hosting and object-storage integrations.",
+  },
+  {
+    title: "AI and business integrations",
+    tools: [
+      "LLM integration",
+      "Controlled tool calling",
+      "AI conversation workflows",
+      "Telephony",
+      "WhatsApp Cloud API",
+      "Payment gateways",
+      "Email services",
+      "OAuth",
+    ],
+    description:
+      "Practical business assistants and connected workflows with permission checks, human handoff and usage controls where appropriate.",
   },
 ];
 
@@ -354,6 +420,155 @@ export const services: Service[] = [
     approach:
       "Map ad-form fields to your CRM, review permissions and app access, and test lead delivery end to end. Platform access and app review depend on Meta and the connected business account.",
     faqs: commonFAQs,
+  },
+  {
+    slug: "ai-integration",
+    title: "AI Integration",
+    shortTitle: "AI integration",
+    headline: "Connect AI to useful business workflows.",
+    description:
+      "Business assistants, customer conversation workflows and permission-aware application integrations with clear human and system boundaries.",
+    problems: [
+      "A useful assistant needs authorized business information, rather than unrestricted access to application data.",
+      "Automated customer conversations need context, predictable escalation and a path back to a person.",
+      "Provider usage, failure handling and feature quality need to be visible before wider rollout.",
+    ],
+    features: [
+      "Business assistant and conversation workflow scoping",
+      "External model provider API integration",
+      "Permission-aware information retrieval and controlled tool calling",
+      "Conversation context and human handoff",
+      "Usage budgets, credit accounting and provider failure handling",
+      "Evaluation scenarios, regression checks and staged enablement",
+    ],
+    stack: [
+      "ASP.NET Core",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "External LLM APIs",
+    ],
+    industries: [
+      "Business software",
+      "Customer support",
+      "Education",
+      "CRM and communication platforms",
+    ],
+    approach:
+      "Start with a bounded business task and identify which data and actions the assistant may access. Keep authorization in deterministic backend code, define when a person takes over, and test ordinary, ambiguous and denied requests. Review provider data handling, cost limits and failure behavior before agreeing rollout. Model integration does not imply training an original model.",
+    faqs: [
+      {
+        question: "Can AI access all of our business records?",
+        answer:
+          "Access should follow the signed-in user, tenant, record permissions and the agreed data scope. We discuss permitted reads and actions explicitly; a model does not grant authorization.",
+      },
+      {
+        question: "How do you validate an AI feature?",
+        answer:
+          "We define representative tasks, denied requests, ambiguous inputs, provider failures and escalation scenarios. Technical regression checks support a staged review; they do not guarantee answer accuracy for every input.",
+      },
+    ],
+  },
+  {
+    slug: "enterprise-application-development",
+    title: "Enterprise Application Development",
+    shortTitle: "Enterprise applications",
+    headline: "Connect operational workflows across your organization.",
+    description:
+      "Business applications for employee, finance, administration and approval workflows, with clear access roles and integration boundaries.",
+    problems: [
+      "Departments maintain related information in separate tools and duplicate operational records.",
+      "Employee, manager and administrator access needs different scopes and approval responsibilities.",
+      "Existing systems and data constrain how a new application can be introduced.",
+    ],
+    features: [
+      "Business process and domain mapping",
+      "Employee, manager and administration workspaces",
+      "Role-based and record-level access design",
+      "Approval workflows, reporting and document handling",
+      "API integration and phased data migration planning",
+      "Release validation, handover and maintenance planning",
+    ],
+    stack: [
+      "ASP.NET Core",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "SQL Server",
+      "Azure",
+    ],
+    industries: [
+      "People operations",
+      "Education",
+      "Finance and administration",
+      "Multi-department organizations",
+    ],
+    approach:
+      "Map the people, records, decisions and approvals in the workflow before choosing application boundaries. Design roles and integration contracts, agree a migration approach, and deliver a focused release that can be reviewed by the people doing the work. Compliance, support and deployment responsibilities are scoped for the organization rather than assumed from a technology choice.",
+    faqs: [
+      {
+        question: "Can an enterprise application work with existing software?",
+        answer:
+          "We assess available APIs, authentication, data quality and operational dependencies. A phased integration can preserve established systems while introducing a new workflow.",
+      },
+      {
+        question: "Does enterprise software always require microservices?",
+        answer:
+          "No. A modular application can be appropriate when local transactions and simpler operations matter. Separate services are considered when business boundaries and deployment needs justify the additional complexity.",
+      },
+    ],
+  },
+  {
+    slug: "microservices-development",
+    title: "Microservices & Backend Development",
+    shortTitle: "Microservices and backend",
+    headline: "Design backend boundaries around business responsibilities.",
+    description:
+      "Modular APIs, service-oriented systems and asynchronous workflows designed for maintainability and the operating needs of your software.",
+    problems: [
+      "Application responsibilities become difficult to change when business logic and data contracts are tightly coupled.",
+      "Cross-service workflows need explicit failure, retry and consistency decisions.",
+      "A distributed deployment can add operational cost without solving the actual product problem.",
+    ],
+    features: [
+      "Domain and service boundary assessment",
+      "ASP.NET Core API and modular backend development",
+      "Gateway and identity integration patterns",
+      "RabbitMQ and MassTransit asynchronous messaging",
+      "Background processing, retries and idempotency design",
+      "Integration testing, observability and deployment planning",
+    ],
+    stack: [
+      "ASP.NET Core",
+      "C#",
+      "RabbitMQ",
+      "MassTransit",
+      "Redis",
+      "PostgreSQL",
+      "SQL Server",
+      "Docker",
+    ],
+    industries: [
+      "SaaS platforms",
+      "Enterprise workflows",
+      "Communication systems",
+      "Integration-heavy business applications",
+    ],
+    approach:
+      "Compare a modular monolith with separate services against the actual ownership, transaction and deployment requirements. Define contracts, identity propagation, message delivery expectations and failure recovery before splitting responsibilities. Database ownership, independent deployment and scaling are design decisions to validate, not automatic benefits of using a message broker.",
+    faqs: [
+      {
+        question: "Can you improve an existing backend incrementally?",
+        answer:
+          "We can assess application boundaries, introduce clearer contracts and isolate selected workflows before considering a broader service split. The migration plan follows current risk and maintenance needs.",
+      },
+      {
+        question: "How are asynchronous workflows tested?",
+        answer:
+          "We discuss duplicate delivery, out-of-order events, unavailable dependencies and recovery. Tests should cover business state transitions and integration contracts as well as the successful path.",
+      },
+    ],
   },
 ];
 

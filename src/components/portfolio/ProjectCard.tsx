@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { Layers3 } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { ProgressiveImage } from "@/components/shared/ProgressiveImage";
 export function ProjectCard({
@@ -11,12 +11,19 @@ export function ProjectCard({
 }) {
   return (
     <article className={`project-card project-${project.accent}`}>
-      <Link
-        className="project-image-link"
-        to={`${basePath}/${project.slug}`}
-        aria-label={`Explore ${project.title}`}
-      >
-        {project.image ? (
+      <Link className="project-image-link" to={`${basePath}/${project.slug}`}>
+        {project.conceptualImage ? (
+          <img
+            src={project.conceptualImage.src}
+            srcSet={project.conceptualImage.srcSet}
+            sizes="(max-width: 700px) 100vw, 50vw"
+            width="1600"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            alt={project.conceptualImage.alt}
+          />
+        ) : project.image ? (
           <ProgressiveImage
             src={project.image}
             alt={
@@ -29,21 +36,18 @@ export function ProjectCard({
             loading="lazy"
           />
         ) : (
-          <span
-            style={{
-              display: "grid",
-              placeItems: "center",
-              aspectRatio: "1.5",
-              color: "var(--agency-muted)",
-              fontSize: 13,
-            }}
-          >
-            Screenshot not supplied
+          <span className="project-typographic-cover">
+            <Layers3 size={30} aria-hidden="true" />
+            <strong>{project.title}</strong>
+            <span>{project.coverSubtitle ?? project.category}</span>
+            <small>Engineering study</small>
           </span>
         )}
-        <span className="image-arrow">
-          <ArrowUpRight size={20} />
-        </span>
+        {project.conceptualImage && (
+          <span className="conceptual-image-label">
+            Conceptual illustration
+          </span>
+        )}
       </Link>
       <div className="project-meta">
         <span>
@@ -54,20 +58,27 @@ export function ProjectCard({
         </span>
         <span className="demo-badge">
           {project.publication === "draft" ? "DRAFT · " : ""}
-          {project.type === "Demo"
-            ? "DESIGN STUDY"
-            : project.type.toUpperCase()}
+          {project.engagementType ??
+            (project.type === "Demo" ? "DESIGN STUDY" : project.type)}
         </span>
       </div>
       <h3>
         <Link to={`${basePath}/${project.slug}`}>{project.title}</Link>
       </h3>
-      <p>{project.description}</p>
-      <div className="tags">
-        {project.stack.slice(0, 4).map((tech) => (
-          <span key={tech}>{tech}</span>
-        ))}
-      </div>
+      <p>{project.cardSummary ?? project.description}</p>
+      <ul className="project-card-capabilities">
+        {(project.cardCapabilities ?? project.features.slice(0, 3)).map(
+          (feature) => (
+            <li key={feature}>{feature}</li>
+          ),
+        )}
+      </ul>
+      <Link
+        className="inline-link case-study-link"
+        to={`${basePath}/${project.slug}`}
+      >
+        Read Case Study
+      </Link>
     </article>
   );
 }
