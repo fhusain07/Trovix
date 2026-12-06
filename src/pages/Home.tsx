@@ -36,7 +36,7 @@ export default function Home() {
             <Link className="action action-primary" to="/contact">
               Discuss Your Project
             </Link>
-            <Link className="action action-secondary" to="/portfolio">
+            <Link className="action action-secondary" to="/case-studies">
               Explore Case Studies
             </Link>
           </div>
@@ -118,7 +118,7 @@ export default function Home() {
             <h2 id="home-experience">Selected Engineering Experience</h2>
             <p>{experienceNotice}</p>
           </div>
-          <Link className="inline-link" to="/portfolio">
+          <Link className="inline-link" to="/case-studies">
             View the case study library
           </Link>
         </div>
@@ -137,7 +137,7 @@ export default function Home() {
               engineering study and selected backend implementation studies in
               the library.
             </p>
-            <Link className="inline-link" to="/portfolio">
+            <Link className="inline-link" to="/case-studies">
               Read Case Studies
             </Link>
           </div>

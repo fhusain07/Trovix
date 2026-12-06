@@ -48,7 +48,7 @@ export function Layout() {
           fallback={
             <PageLoader
               fullPage={!hasLoaded}
-              portfolio={location.pathname.startsWith("/portfolio")}
+              portfolio={location.pathname.startsWith("/case-studies")}
             />
           }
         >

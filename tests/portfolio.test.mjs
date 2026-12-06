@@ -11,6 +11,7 @@ import {
   retiredPaths,
   isSupportedPathname,
   MAX_PATHNAME_LENGTH,
+  legacyCaseStudyRedirect,
 } from "../src/data/routePolicy.ts";
 import { services } from "../src/data/site.ts";
 
@@ -20,7 +21,7 @@ test("public project records have unique routes, approved content and valid serv
     false,
   );
   assert.equal(
-    isSupportedPathname("/portfolio/school-management-platform"),
+    isSupportedPathname("/case-studies/school-management-platform"),
     true,
   );
   for (const publication of ["draft", "anonymized-pending-approval"])
@@ -70,8 +71,8 @@ test("public project records have unique routes, approved content and valid serv
 
 test("showcase and related services use approved products, with scoped contact context", async () => {
   const home = await readFile("dist/index.html", "utf8");
-  const library = await readFile("dist/portfolio/index.html", "utf8");
-  assert.ok(home.includes('href="/portfolio/school-management-platform"'));
+  const library = await readFile("dist/case-studies/index.html", "utf8");
+  assert.ok(home.includes('href="/case-studies/school-management-platform"'));
   assert.ok(
     home.includes('href="/contact?project=school-management-platform"'),
   );
@@ -87,7 +88,7 @@ test("showcase and related services use approved products, with scoped contact c
     assert.ok(!library.includes(`href="${path}"`));
   }
   const study = await readFile(
-    "dist/portfolio/school-management-platform/index.html",
+    "dist/case-studies/school-management-platform/index.html",
     "utf8",
   );
   for (const text of [
@@ -104,7 +105,7 @@ test("showcase and related services use approved products, with scoped contact c
   assert.ok(study.includes("does not cancel receipts"));
   for (const slug of projects[0].relatedServices) {
     const html = await readFile(`dist/services/${slug}/index.html`, "utf8");
-    assert.ok(html.includes('href="/portfolio/school-management-platform"'));
+    assert.ok(html.includes('href="/case-studies/school-management-platform"'));
   }
   const schema = JSON.parse(
     study.match(/id="page-schema">(.*?)<\/script>/s)[1],
@@ -120,7 +121,7 @@ test("retired routes return removal content and stay out of the sitemap; host po
   assert.ok(
     config.routes.some(
       (route) =>
-        route.status === 301 && route.headers?.Location === "/portfolio",
+        route.status === 301 && route.headers?.Location === "/case-studies",
     ),
   );
   for (const path of retiredPaths) {
@@ -173,19 +174,19 @@ test("unapproved named studies and evidence never enter public assets or generat
     "crm-cloud-telephony",
     "enterprise-hr-management",
   ])
-    await assert.rejects(access(`dist/portfolio/${slug}`));
+    await assert.rejects(access(`dist/case-studies/${slug}`));
 });
 
 test("Products and Case Studies have separate purposes and shared navigation", async () => {
   const productsHtml = await readFile("dist/products/index.html", "utf8");
-  const caseHtml = await readFile("dist/portfolio/index.html", "utf8");
+  const caseHtml = await readFile("dist/case-studies/index.html", "utf8");
   const home = await readFile("dist/index.html", "utf8");
   for (const html of [productsHtml, caseHtml, home]) {
     for (const [label, path] of [
       ["Home", "/"],
       ["Services", "/services"],
       ["Products", "/products"],
-      ["Case Studies", "/portfolio"],
+      ["Case Studies", "/case-studies"],
       ["Technologies", "/technologies"],
       ["About Us", "/about"],
       ["Contact", "/contact"],
@@ -237,4 +238,66 @@ test("self-hosted fonts and public conceptual imagery are local and optimized", 
       "campus-ecosystem-social.webp",
     ].sort(),
   );
+});
+
+test("case study migration preserves old URLs while indexing only the new canonicals", async () => {
+  for (const [source, target] of [
+    ["/portfolio", "/case-studies"],
+    ["/portfolio/", "/case-studies"],
+    ["/projects", "/case-studies"],
+    [
+      "/portfolio/school-management-platform",
+      "/case-studies/school-management-platform",
+    ],
+  ])
+    assert.equal(legacyCaseStudyRedirect(source), target);
+  for (const path of [
+    "/case-studies",
+    "/portfolio-other",
+    "/__review/portfolio",
+  ])
+    assert.equal(legacyCaseStudyRedirect(path), null);
+  const sitemap = await readFile("dist/sitemap.xml", "utf8");
+  assert.ok(sitemap.includes("https://www.trovixtech.com/case-studies</loc>"));
+  assert.ok(!sitemap.includes("/portfolio"));
+  const config = JSON.parse(await readFile("vercel.json", "utf8"));
+  assert.ok(
+    config.routes.some(
+      (route) =>
+        route.src === "/portfolio/?" &&
+        route.status === 301 &&
+        route.headers?.Location === "/case-studies",
+    ),
+  );
+  assert.ok(
+    config.routes.some(
+      (route) =>
+        route.src === "/portfolio/(.*)" &&
+        route.status === 301 &&
+        route.headers?.Location === "/case-studies/$1",
+    ),
+  );
+  for (const suffix of ["", ...projects.map((project) => "/" + project.slug)]) {
+    const alias = await readFile(`dist/portfolio${suffix}/index.html`, "utf8");
+    assert.ok(
+      alias.includes(
+        `rel="canonical" href="https://www.trovixtech.com/case-studies${suffix}"`,
+      ),
+    );
+    assert.ok(alias.includes('name="robots" content="noindex, follow"'));
+  }
+  for (const path of [
+    "/",
+    "/products",
+    "/case-studies",
+    ...projects.map((project) => "/case-studies/" + project.slug),
+  ]) {
+    const file = path === "/" ? "dist/index.html" : `dist${path}/index.html`;
+    const html = await readFile(file, "utf8");
+    assert.ok(
+      !/href="\/portfolio(?:\/|"|\?)/.test(html),
+      `Old navigation link: ${path}`,
+    );
+    assert.ok(html.includes('href="/case-studies"'));
+  }
 });

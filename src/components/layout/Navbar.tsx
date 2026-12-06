@@ -8,7 +8,7 @@ const navLinks = [
   ["Home", "/"],
   ["Services", "/services"],
   ["Products", "/products"],
-  ["Case Studies", "/portfolio"],
+  ["Case Studies", "/case-studies"],
   ["Technologies", "/technologies"],
   ["About Us", "/about"],
   ["Contact", "/contact"],

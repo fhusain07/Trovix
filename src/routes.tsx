@@ -1,6 +1,15 @@
 import { useEffect, type ComponentType } from "react";
-import { Routes, Route, Link, useLocation } from "react-router-dom";
-import { isSupportedPathname } from "@/data/routePolicy";
+import {
+  Routes,
+  Route,
+  Link,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+import {
+  isSupportedPathname,
+  legacyCaseStudyRedirect,
+} from "@/data/routePolicy";
 import { Layout } from "@/components/layout/Layout";
 import { ErrorBoundary } from "@/components/shared/ErrorBoundary";
 import NotFound from "@/NotFound";
@@ -57,10 +66,11 @@ export function SiteRoutes({ pages }: { pages: RoutePages }) {
           <Route index element={<Home />} />
           <Route path="services" element={<Services />} />
           <Route path="services/:slug" element={<ServiceDetail />} />
-          <Route path="portfolio" element={<Projects />} />
+          <Route path="case-studies" element={<Projects />} />
           <Route path="products" element={<Products />} />
-          <Route path="portfolio/:slug" element={<CaseStudy />} />
-          <Route path="projects" element={<Projects />} />
+          <Route path="case-studies/:slug" element={<CaseStudy />} />
+          <Route path="portfolio/*" element={<LegacyCaseStudyRedirect />} />
+          <Route path="projects" element={<LegacyCaseStudyRedirect />} />
           <Route path="about" element={<About />} />
           <Route path="technologies" element={<Technologies />} />
           <Route path="partners" element={<Partners />} />
@@ -91,6 +101,26 @@ export function SiteRoutes({ pages }: { pages: RoutePages }) {
         </Route>
       </Routes>
     </ErrorBoundary>
+  );
+}
+
+function LegacyCaseStudyRedirect() {
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
+  const target =
+    (legacyCaseStudyRedirect(pathname) ?? "/case-studies") + search + hash;
+  useEffect(() => {
+    navigate(target, { replace: true });
+  }, [navigate, target]);
+  return (
+    <section className="container library-intro engineering-library">
+      <h1>Case studies have moved.</h1>
+      <p>
+        <Link className="inline-link" to={target}>
+          Continue to Case Studies
+        </Link>
+      </p>
+    </section>
   );
 }
 

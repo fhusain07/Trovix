@@ -1,7 +1,10 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
-import { retiredPaths } from "../src/data/routePolicy.ts";
+import {
+  retiredPaths,
+  legacyCaseStudyRedirect,
+} from "../src/data/routePolicy.ts";
 
 // Local static QA only. Serve generated route directories before SPA fallbacks.
 const args = process.argv.slice(2);
@@ -24,11 +27,11 @@ const mime = {
 };
 const server = createServer(async (request, response) => {
   try {
-    const pathname = decodeURIComponent(
-      new URL(request.url, "http://localhost").pathname,
-    );
-    if (/^\/projects\/?$/.test(pathname)) {
-      response.writeHead(301, { Location: "/portfolio" }).end();
+    const requestUrl = new URL(request.url, "http://localhost");
+    const pathname = decodeURIComponent(requestUrl.pathname);
+    const redirect = legacyCaseStudyRedirect(requestUrl.pathname);
+    if (redirect) {
+      response.writeHead(301, { Location: redirect + requestUrl.search }).end();
       return;
     }
     let file = resolve(root, "." + pathname);

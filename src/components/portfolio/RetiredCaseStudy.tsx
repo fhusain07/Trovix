@@ -6,7 +6,7 @@ export function RetiredCaseStudy() {
     <section className="container library-intro engineering-library">
       <Breadcrumbs
         items={[
-          { label: "Products & experience", to: "/portfolio" },
+          { label: "Products & experience", to: "/case-studies" },
           { label: "Case study unavailable" },
         ]}
       />
@@ -16,8 +16,8 @@ export function RetiredCaseStudy() {
         discuss your software requirements.
       </p>
       <div className="product-actions">
-        <Link className="action action-primary" to="/portfolio">
-          View current portfolio
+        <Link className="action action-primary" to="/case-studies">
+          View current case studies
         </Link>
         <Link className="action action-secondary" to="/contact">
           Discuss your project

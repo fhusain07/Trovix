@@ -1,10 +1,10 @@
 # Portfolio content workflow
 
-Products and Case Studies have distinct purposes: `/products` presents owned offerings, while `/portfolio` retains the established case-study library URL. The public content model is `src/data/portfolio.ts`. Homepage features, listing groups, detailed studies, service cross-links and SEO all select from approved records. Preserve the existing Trovix brand and React/Vite route architecture.
+Products and Case Studies have distinct purposes: `/products` presents owned offerings, while `/case-studies` is the canonical case-study library URL. The public content model is `src/data/portfolio.ts`. Homepage features, listing groups, detailed studies, service cross-links and SEO all select from approved records. Preserve the existing Trovix brand and React/Vite route architecture.
 
 ## Editorial scope
 
-Campus is an independent SaaS product under Trovix LLP. Its engineering study retains `/portfolio/school-management-platform`; `/campus` is the distinct school-facing product page. Qualify web/mobile parity, provider enablement, release configuration and AI scope. Use approved synthetic-data screenshots or original logical illustrations with accurate captions. Never present source checks as production outcomes.
+Campus is an independent SaaS product under Trovix LLP. Its engineering study uses `/case-studies/school-management-platform`; `/campus` is the distinct school-facing product page. Qualify web/mobile parity, provider enablement, release configuration and AI scope. Use approved synthetic-data screenshots or original logical illustrations with accurate captions. Never present source checks as production outcomes.
 
 Separate company-owned products, selected professional/independent experience and additional engineering work. Every third-party study needs its actual engagement classification and explicit disclosure approval. Employment or contract participation does not establish company delivery, IP ownership, endorsement or permission. Anonymization alone does not authorize underlying information. Do not infer proficiency, customers, revenue, performance or certifications from installed libraries, tests or marketing pages.
 
@@ -16,7 +16,7 @@ After explicit approval of identity, engagement context, narrative, architecture
 
 ## URLs and retired content
 
-Preserve established canonical project URLs. `/projects` receives a permanent 301 to `/portfolio`. Retired academic, prototype and superseded studies receive a helpful noindex removal page and HTTP 410 in Vercel and local preview, rather than an unrelated redirect. Their former public descriptions remain in `docs/archive/portfolio-2026-10.json` without runtime imports. A distinct older school website variant remains unmerged until its relationship is established. Update `src/data/routePolicy.ts` and matching Vercel routes together when changing removal policies.
+`/case-studies` and `/case-studies/:slug` are canonical. Legacy `/portfolio`, `/portfolio/:slug` and `/projects` receive permanent 301 redirects to the corresponding canonical route. Client navigation also redirects aliases while preserving query and fragment. Legacy generated pages are noindex and canonicalize to their replacements; no legacy URL enters the sitemap. Retired academic, prototype and superseded studies receive a helpful noindex removal page and HTTP 410 in Vercel and local preview, rather than an unrelated redirect. Their former public descriptions remain in `docs/archive/portfolio-2026-10.json` without runtime imports. A distinct older school website variant remains unmerged until its relationship is established. Update `src/data/routePolicy.ts` and matching Vercel routes together when changing removal policies.
 
 ## Validation
 

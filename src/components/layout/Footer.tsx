@@ -26,7 +26,7 @@ export function Footer() {
           <h2>Explore</h2>
           <Link to="/about">About Trovix</Link>
           <Link to="/products">Products</Link>
-          <Link to="/portfolio">Case studies</Link>
+          <Link to="/case-studies">Case studies</Link>
           <Link to="/technologies">Technologies</Link>
           <Link to="/partners">Agency partnerships</Link>
           <Link to="/careers">Careers</Link>

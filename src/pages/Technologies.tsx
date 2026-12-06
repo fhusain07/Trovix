@@ -45,7 +45,7 @@ export default function Technologies() {
           responsible for architecture, review, security and delivery. This is
           separate from integrating AI features into a product.
         </p>
-        <Link className="inline-link" to="/portfolio">
+        <Link className="inline-link" to="/case-studies">
           Explore products and engineering studies
         </Link>
       </section>

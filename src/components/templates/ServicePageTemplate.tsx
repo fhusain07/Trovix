@@ -106,7 +106,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
           title="Related products and engineering experience"
           description="Explore the business requirements and implementation approach. Each study identifies its product or engagement context."
         >
-          <TextLink to="/portfolio">Explore our portfolio</TextLink>
+          <TextLink to="/case-studies">Explore case studies</TextLink>
         </SectionHeading>
         <div className="projects-grid engineering-library">
           {relatedProjects(service.slug).map((project) => (

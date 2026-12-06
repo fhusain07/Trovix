@@ -10,7 +10,7 @@ if (!cli)
 const directory = resolve(process.argv[2] ?? ".trovix-review/performance");
 const phase = process.argv[3] ?? "current";
 const url =
-  process.env.TROVIX_PERFORMANCE_URL ?? "http://127.0.0.1:4175/portfolio";
+  process.env.TROVIX_PERFORMANCE_URL ?? "http://127.0.0.1:4175/case-studies";
 await mkdir(directory, { recursive: true });
 const measurements = [];
 for (const mode of ["desktop", "mobile"]) {

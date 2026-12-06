@@ -4,7 +4,7 @@ import type { Project } from "@/data/portfolio";
 import { ProgressiveImage } from "@/components/shared/ProgressiveImage";
 export function ProjectCard({
   project,
-  basePath = "/portfolio",
+  basePath = "/case-studies",
 }: {
   project: Project;
   basePath?: string;

@@ -1,6 +1,6 @@
 import { site, services } from "./site";
 import { projects, products } from "./portfolio";
-import { retiredPaths } from "./routePolicy";
+import { retiredPaths, legacyCaseStudyRedirect } from "./routePolicy";
 import { logoAssets } from "@/theme/logoAssets";
 export interface PageMetadata {
   title: string;
@@ -32,7 +32,7 @@ const basic = [
     "Explore custom software, SaaS, CRM, web applications, school management, business automation, WhatsApp, and Meta lead integrations.",
   ],
   [
-    "/portfolio",
+    "/case-studies",
     "Engineering Case Studies | SaaS & Enterprise Software | Trovix LLP",
     "Explore business challenges, implemented capabilities and engineering approaches across Trovix Campus and authorized software engineering studies.",
   ],
@@ -88,7 +88,14 @@ const basic = [
   ],
 ] as const;
 export const aliases: Record<string, string> = {
-  "/projects": "/portfolio",
+  "/projects": "/case-studies",
+  "/portfolio": "/case-studies",
+  ...Object.fromEntries(
+    projects.map((project) => [
+      "/portfolio/" + project.slug,
+      "/case-studies/" + project.slug,
+    ]),
+  ),
   "/terms-of-service": "/terms",
   "/data-deletion": "/account-deletion",
   "/data-deletion-instructions": "/account-deletion",
@@ -98,7 +105,7 @@ export const publicPaths = [
     .filter(([path]) => !["/thank-you", "/404"].includes(path))
     .map(([path]) => path),
   ...services.map((service) => "/services/" + service.slug),
-  ...projects.map((project) => "/portfolio/" + project.slug),
+  ...projects.map((project) => "/case-studies/" + project.slug),
 ];
 export const renderPaths = [
   ...publicPaths,
@@ -109,13 +116,13 @@ export const renderPaths = [
 ];
 export function getPageMetadata(pathname: string): PageMetadata {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  const canonicalPath = aliases[path] ?? path;
-  if (retiredPaths.includes(path))
+  const canonicalPath = aliases[path] ?? legacyCaseStudyRedirect(path) ?? path;
+  if (retiredPaths.includes(canonicalPath))
     return {
       title: "Case Study No Longer Available | Trovix",
       description:
         "This case study is no longer available. Explore current Trovix products and engineering studies or discuss your software requirements.",
-      canonical: site.url + path,
+      canonical: site.url + canonicalPath,
       noindex: true,
       image: site.url + "/branding/company/og-light.jpg",
       imageAlt: "Trovix software development",
@@ -125,10 +132,10 @@ export function getPageMetadata(pathname: string): PageMetadata {
     (item) => "/services/" + item.slug === canonicalPath,
   );
   const project = projects.find(
-    (item) => "/portfolio/" + item.slug === canonicalPath,
+    (item) => "/case-studies/" + item.slug === canonicalPath,
   );
   const noindex =
-    !!aliases[path] ||
+    path !== canonicalPath ||
     canonicalPath === "/thank-you" ||
     (!basicPage && !service && !project) ||
     canonicalPath === "/404";
@@ -166,9 +173,12 @@ export function getPageMetadata(pathname: string): PageMetadata {
 export function getStructuredData(pathname: string) {
   const normalized =
     pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  const path = aliases[normalized] ?? normalized;
+  const path =
+    aliases[normalized] ?? legacyCaseStudyRedirect(normalized) ?? normalized;
   const service = services.find((item) => "/services/" + item.slug === path);
-  const project = projects.find((item) => "/portfolio/" + item.slug === path);
+  const project = projects.find(
+    (item) => "/case-studies/" + item.slug === path,
+  );
   const organization = {
     "@type": "Organization",
     "@id": site.url + "/#organization",
@@ -184,7 +194,7 @@ export function getStructuredData(pathname: string) {
     },
   };
   const graph: Record<string, unknown>[] = [organization];
-  if (path === "/products" || path === "/portfolio")
+  if (path === "/products" || path === "/case-studies")
     graph.push({
       "@type": "CollectionPage",
       name: path === "/products" ? "Trovix Products" : "Trovix Case Studies",
@@ -198,7 +208,7 @@ export function getStructuredData(pathname: string) {
             name: item.title,
             url:
               site.url +
-              (path === "/products" ? "/campus" : "/portfolio/" + item.slug),
+              (path === "/products" ? "/campus" : "/case-studies/" + item.slug),
           }),
         ),
       },
@@ -252,7 +262,7 @@ export function getStructuredData(pathname: string) {
         "@type": "ListItem",
         position: 2,
         name: service ? "Services" : "Case Studies",
-        item: site.url + (service ? "/services" : "/portfolio"),
+        item: site.url + (service ? "/services" : "/case-studies"),
       });
     crumbs.push({
       "@type": "ListItem",

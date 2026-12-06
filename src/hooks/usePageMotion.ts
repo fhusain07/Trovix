@@ -117,8 +117,8 @@ export function usePageMotion(
     if (
       route === "/" ||
       route === "/products" ||
-      route === "/portfolio" ||
-      route.startsWith("/portfolio/")
+      route === "/case-studies" ||
+      route.startsWith("/case-studies/")
     )
       return;
     if (

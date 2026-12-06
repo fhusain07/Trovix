@@ -47,7 +47,7 @@ for (const [width, height] of process.argv.includes("--interactions-only")
     "/",
     "/services",
     "/services/saas-development",
-    "/portfolio",
+    "/case-studies",
     "/about",
     "/technologies",
     "/partners",
@@ -143,7 +143,7 @@ for (const path of [
   "/contact",
   "/partners",
   "/services/saas-development",
-  "/portfolio",
+  "/case-studies",
   "/privacy-policy",
 ]) {
   await page.goto("http://127.0.0.1:5173" + path, { waitUntil: "networkidle" });

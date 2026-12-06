@@ -34,7 +34,7 @@ export default function CaseStudy({
       <header className="container library-intro case-study-intro">
         <Breadcrumbs
           items={[
-            { label: "Case Studies", to: "/portfolio" },
+            { label: "Case Studies", to: "/case-studies" },
             { label: project.title },
           ]}
         />

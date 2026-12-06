@@ -360,4 +360,5 @@ export const experienceNotice =
   "Selected case studies include engineering experience from previous professional and independent engagements of our technical leadership. Each study identifies its engagement context.";
 export const relatedProjects = (serviceSlug: string) =>
   projects.filter((project) => project.relatedServices?.includes(serviceSlug));
-export const projectPath = (project: Project) => `/portfolio/${project.slug}`;
+export const projectPath = (project: Project) =>
+  `/case-studies/${project.slug}`;

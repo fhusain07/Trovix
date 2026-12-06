@@ -184,7 +184,8 @@ test("Campus mobile showcase ships only the reviewed screen set and no private o
 
 test("legacy aliases canonicalize to the primary pages and are not indexed", async () => {
   for (const [alias, canonical] of [
-    ["projects", "portfolio"],
+    ["projects", "case-studies"],
+    ["portfolio", "case-studies"],
     ["terms-of-service", "terms"],
     ["data-deletion", "account-deletion"],
     ["data-deletion-instructions", "account-deletion"],

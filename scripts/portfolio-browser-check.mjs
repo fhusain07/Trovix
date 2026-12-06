@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { retiredPaths } from "../src/data/routePolicy.ts";
@@ -27,10 +27,10 @@ page.on("console", (message) => {
 const routes = [
   "/",
   "/products",
-  "/portfolio",
-  "/portfolio/school-management-platform",
-  "/portfolio/product-catalogue-backend",
-  "/portfolio/membership-workout-backend",
+  "/case-studies",
+  "/case-studies/school-management-platform",
+  "/case-studies/product-catalogue-backend",
+  "/case-studies/membership-workout-backend",
   "/technologies",
   "/services/saas-development",
   "/services/ai-integration",
@@ -64,8 +64,8 @@ try {
         [1440, 390].includes(width) &&
         [
           "/products",
-          "/portfolio",
-          "/portfolio/school-management-platform",
+          "/case-studies",
+          "/case-studies/school-management-platform",
           "/",
         ].includes(path)
       ) {
@@ -74,8 +74,8 @@ try {
             ? "products"
             : path === "/"
               ? "home"
-              : path === "/portfolio"
-                ? "portfolio"
+              : path === "/case-studies"
+                ? "case-studies"
                 : "campus-case-study";
         await page.screenshot({
           path: resolve(
@@ -96,8 +96,8 @@ try {
     );
     for (const path of [
       "/products",
-      "/portfolio",
-      "/portfolio/school-management-platform",
+      "/case-studies",
+      "/case-studies/school-management-platform",
       "/technologies",
       "/contact?project=school-management-platform",
     ]) {
@@ -117,14 +117,14 @@ try {
           })),
         })),
       });
-      if (theme === "light" && path === "/portfolio")
+      if (theme === "light" && path === "/case-studies")
         await page.screenshot({
-          path: resolve(directory, "portfolio-light-desktop.png"),
+          path: resolve(directory, "case-studies-light-desktop.png"),
           fullPage: true,
         });
     }
   }
-  await page.goto(base + "/portfolio");
+  await page.goto(base + "/case-studies");
   await page
     .getByRole("button", { name: "Backend Development", exact: true })
     .click();
@@ -189,7 +189,43 @@ try {
     maxRedirects: 0,
   });
   assert.equal(redirect.status(), 301);
-  assert.equal(redirect.headers().location, "/portfolio");
+  assert.equal(redirect.headers().location, "/case-studies");
+  for (const suffix of [
+    "",
+    "/school-management-platform",
+    "/product-catalogue-backend",
+    "/membership-workout-backend",
+  ]) {
+    const legacy = await context.request.get(
+      base + "/portfolio" + suffix + "?source=legacy",
+      { maxRedirects: 0 },
+    );
+    assert.equal(legacy.status(), 301);
+    assert.equal(
+      legacy.headers().location,
+      "/case-studies" + suffix + "?source=legacy",
+    );
+  }
+  await page.goto(
+    base + "/portfolio/school-management-platform?source=legacy#architecture",
+  );
+  await page.waitForURL(
+    "**/case-studies/school-management-platform?source=legacy#architecture",
+  );
+  // Verify the client redirect too, for SPA hosts that return alias HTML with 200.
+  const aliasHtml = await readFile(
+    "dist/portfolio/school-management-platform/index.html",
+    "utf8",
+  );
+  const clientAlias = base + "/portfolio/school-management-platform?client=1";
+  await page.route(clientAlias, (route) =>
+    route.fulfill({ contentType: "text/html", body: aliasHtml }),
+  );
+  await page.goto(clientAlias + "#architecture");
+  await page.waitForURL(
+    "**/case-studies/school-management-platform?client=1#architecture",
+  );
+  await page.unroute(clientAlias);
   await page.goto(base + "/");
   await page.evaluate(() => {
     history.pushState({}, "", "/route/" + "/".repeat(3000) + "tail");
@@ -208,18 +244,18 @@ try {
     assert.equal((await context.request.get(base + path)).status(), 410, path);
   for (const path of [
     "/__review/portfolio",
-    "/portfolio/crm-marketing-automation",
-    "/portfolio/ai-business-communication",
-    "/portfolio/crm-cloud-telephony",
-    "/portfolio/enterprise-hr-management",
+    "/case-studies/crm-marketing-automation",
+    "/case-studies/ai-business-communication",
+    "/case-studies/crm-cloud-telephony",
+    "/case-studies/enterprise-hr-management",
   ])
     assert.equal((await context.request.get(base + path)).status(), 404, path);
   const noJs = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await noJs.newPage();
   for (const path of [
     "/products",
-    "/portfolio",
-    "/portfolio/school-management-platform",
+    "/case-studies",
+    "/case-studies/school-management-platform",
   ]) {
     await staticPage.goto(base + path);
     assert.equal(await staticPage.locator("h1").count(), 1);
