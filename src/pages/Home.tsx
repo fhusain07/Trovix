@@ -20,7 +20,7 @@ const serviceFocus = [
   "business-automation",
 ];
 export default function Home() {
-  const featuredExperience = engineeringExperience.slice(0, 2);
+  const featuredExperience = engineeringExperience;
   return (
     <div className="corporate-home engineering-library">
       <section className="container corporate-hero">

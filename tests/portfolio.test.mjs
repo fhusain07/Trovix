@@ -6,6 +6,9 @@ import {
   featuredProjects,
   relatedProjects,
   isPublicProject,
+  primaryCaseStudies,
+  engineeringExperience,
+  additionalWork,
 } from "../src/data/portfolio.ts";
 import {
   retiredPaths,
@@ -63,10 +66,97 @@ test("public project records have unique routes, approved content and valid serv
   }
   assert.deepEqual(
     featuredProjects.map((project) => project.title),
-    ["Trovix Campus"],
+    ["Trovix Campus — AI-Powered School Management Platform"],
   );
-  assert.equal(relatedProjects("saas-development")[0].title, "Trovix Campus");
-  assert.equal(relatedProjects("meta-lead-ads").length, 0);
+  assert.equal(
+    relatedProjects("saas-development")[0].slug,
+    "school-management-platform",
+  );
+  assert.equal(
+    relatedProjects("meta-lead-ads")[0].slug,
+    "ai-business-communication",
+  );
+});
+
+test("the primary showcase contains the five approved major studies with honest engagement context", async () => {
+  assert.deepEqual(
+    primaryCaseStudies.map((project) => project.slug),
+    [
+      "school-management-platform",
+      "crm-marketing-automation",
+      "ai-business-communication",
+      "crm-cloud-telephony",
+      "enterprise-hr-management",
+    ],
+  );
+  assert.equal(engineeringExperience.length, 4);
+  assert.equal(additionalWork.length, 2);
+  const library = await readFile("dist/case-studies/index.html", "utf8");
+  const home = await readFile("dist/index.html", "utf8");
+  const sitemap = await readFile("dist/sitemap.xml", "utf8");
+  assert.ok(
+    library.replace(/<!--.*?-->/gs, "").includes("5 projects to explore"),
+  );
+  const collection = JSON.parse(
+    library.match(/id="page-schema">(.*?)<\/script>/s)[1],
+  );
+  const items = collection["@graph"].find(
+    (item) => item["@type"] === "CollectionPage",
+  ).mainEntity.itemListElement;
+  assert.equal(items.length, 5);
+  assert.ok(library.includes('<details class="additional-work-disclosure">'));
+  for (const project of primaryCaseStudies) {
+    const path = `/case-studies/${project.slug}`;
+    for (const html of [library, home])
+      assert.ok(html.includes(`href="${path}"`), path);
+    assert.ok(sitemap.includes(`${path}</loc>`), path);
+    const study = await readFile(`dist${path}/index.html`, "utf8");
+    assert.ok(
+      study.includes(
+        'rel="canonical" href="https://www.trovixtech.com' + path + '"',
+      ),
+    );
+    assert.ok(!study.includes('name="robots" content="noindex'));
+    assert.ok(
+      project.businessContext && project.implementedOutcomes.length >= 3,
+    );
+    for (const heading of [
+      "Industry and business context",
+      "The Challenge",
+      "The Solution",
+      "Implemented Capabilities",
+      "Engineering Approach",
+      "Technology Stack",
+      "Implemented outcomes",
+      "Related Trovix services",
+      "Discuss a Similar Project",
+    ])
+      assert.ok(study.includes(heading), `${path}: ${heading}`);
+    await access("dist" + project.diagram.src);
+    assert.ok(study.includes(project.diagram.src));
+    assert.ok(
+      project.conceptualImage.caption.includes("conceptual illustration"),
+    );
+    for (const slug of project.relatedServices) {
+      const serviceHtml = await readFile(
+        `dist/services/${slug}/index.html`,
+        "utf8",
+      );
+      assert.ok(serviceHtml.includes(`href="${path}"`), `${slug}: ${path}`);
+    }
+    if (project.section === "experience") {
+      assert.ok(
+        study.includes("not a direct Trovix LLP client contract") ||
+          study.includes(
+            "does not represent a direct Trovix LLP client contract",
+          ),
+      );
+      assert.equal(project.liveUrl, undefined);
+      assert.equal(project.repositoryUrl, undefined);
+    }
+  }
+  for (const project of additionalWork)
+    await access(`dist/case-studies/${project.slug}/index.html`);
 });
 
 test("showcase and related services use approved products, with scoped contact context", async () => {
@@ -80,8 +170,8 @@ test("showcase and related services use approved products, with scoped contact c
   assert.ok(library.includes("Additional Engineering Work"));
   assert.ok(!library.includes("Screenshot not supplied"));
   assert.ok(
-    !library.includes("Selected Engineering Experience</h2>"),
-    "Empty experience section should remain hidden",
+    library.includes("Selected Engineering Experience</h2>"),
+    "Approved experience should be visible",
   );
   for (const path of retiredPaths) {
     assert.ok(!home.includes(`href="${path}"`));
@@ -138,7 +228,7 @@ test("retired routes return removal content and stay out of the sitemap; host po
   }
 });
 
-test("unapproved named studies and evidence never enter public assets or generated HTML", async () => {
+test("restricted identities, private evidence and drafts never enter public assets or generated HTML", async () => {
   const texts = [];
   const privateMarkers = process.env.TROVIX_DISCLOSURE_MARKERS
     ? JSON.parse(await readFile(process.env.TROVIX_DISCLOSURE_MARKERS, "utf8"))
@@ -165,16 +255,13 @@ test("unapproved named studies and evidence never enter public assets or generat
   for (const [path, content] of texts)
     for (const marker of privateMarkers)
       assert.ok(
-        !content.toLowerCase().includes(marker.toLowerCase()),
+        !(path + content)
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, "")
+          .includes(marker.toLowerCase().replace(/[^a-z0-9]/g, "")),
         `${path}: restricted identifier found`,
       );
-  for (const slug of [
-    "crm-marketing-automation",
-    "ai-business-communication",
-    "crm-cloud-telephony",
-    "enterprise-hr-management",
-  ])
-    await assert.rejects(access(`dist/case-studies/${slug}`));
+  await assert.rejects(access("dist/__review/portfolio"));
 });
 
 test("Products and Case Studies have separate purposes and shared navigation", async () => {
@@ -236,6 +323,14 @@ test("self-hosted fonts and public conceptual imagery are local and optimized", 
       "campus-ecosystem-800.webp",
       "campus-ecosystem-1600.webp",
       "campus-ecosystem-social.webp",
+      ...[
+        "crm-automation",
+        "business-communication",
+        "cloud-telephony",
+        "enterprise-hr",
+      ].flatMap((name) =>
+        [400, 800, 1600].map((width) => `${name}-${width}.webp`),
+      ),
     ].sort(),
   );
 });

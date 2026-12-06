@@ -61,7 +61,7 @@ export default function CaseStudy({
           >
             {project.section === "product"
               ? "Request a school ERP demonstration"
-              : "Discuss a similar solution"}
+              : "Discuss a Similar Project"}
           </Link>
         </div>
       </header>
@@ -109,6 +109,12 @@ export default function CaseStudy({
         <div className="library-narrative">
           <section id="overview">
             <h2>Project Overview</h2>
+            {project.businessContext && (
+              <>
+                <h3>Industry and business context</h3>
+                <p>{project.businessContext}</p>
+              </>
+            )}
             <p>{project.overview ?? project.description}</p>
             {project.availability && <p>{project.availability}</p>}
           </section>
@@ -152,6 +158,25 @@ export default function CaseStudy({
             {project.diagram && (
               <figure className="logical-architecture">
                 <h3>{project.diagram.title}</h3>
+                {project.diagram.src && (
+                  <a
+                    href={project.diagram.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img
+                      className="architecture-svg"
+                      src={project.diagram.src}
+                      alt={project.diagram.alt ?? project.diagram.title}
+                      width="880"
+                      height="580"
+                      loading="lazy"
+                    />
+                    <span className="inline-link">
+                      Open full-size architecture illustration
+                    </span>
+                  </a>
+                )}
                 <ol>
                   {project.diagram.layers.map((layer) => (
                     <li key={layer.title}>

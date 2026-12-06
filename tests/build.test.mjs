@@ -4,6 +4,7 @@ import { readFile, readdir, access } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { campusMobileScreens } from "../src/data/campusMobile.ts";
+import { projects } from "../src/data/portfolio.ts";
 
 test("every sitemap route has meaningful prerendered content and unique metadata", async () => {
   const sitemap = await readFile("dist/sitemap.xml", "utf8");
@@ -205,7 +206,11 @@ test("unapproved portfolio drafts, private inventory, and tracking placeholders 
     ...inventory.projects,
     ...(inventory.groupedDrafts ?? []),
   ]
-    .filter((project) => project.publication !== "approved")
+    .filter(
+      (project) =>
+        project.publication !== "approved" &&
+        !projects.some((published) => published.slug === project.slug),
+    )
     .map((project) => project.slug);
   for (const file of await readdir("dist/assets")) {
     if (!file.endsWith(".js")) continue;

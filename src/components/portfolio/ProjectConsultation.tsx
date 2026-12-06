@@ -15,7 +15,7 @@ export function ProjectConsultation({ slug }: { slug?: string }) {
         className="action action-primary"
         to={slug ? `/contact?project=${encodeURIComponent(slug)}` : "/contact"}
       >
-        Discuss your project
+        Discuss a Similar Project
       </Link>
     </section>
   );

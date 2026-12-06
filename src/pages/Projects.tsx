@@ -4,7 +4,7 @@ import {
   products,
   engineeringExperience,
   additionalWork,
-  projects,
+  primaryCaseStudies,
 } from "@/data/portfolio";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { ProjectConsultation } from "@/components/portfolio/ProjectConsultation";
@@ -14,13 +14,12 @@ import { experienceNotice } from "@/data/portfolio";
 export default function Projects() {
   const [category, setCategory] = useState("All");
   const [technology, setTechnology] = useState("All");
-  const matches = (project: (typeof projects)[number]) =>
+  const matches = (project: (typeof primaryCaseStudies)[number]) =>
     (category === "All" || project.category === category) &&
     (technology === "All" || project.stack.includes(technology));
   const filteredProducts = products.filter(matches);
   const filteredExperience = engineeringExperience.filter(matches);
-  const filteredAdditional = additionalWork.filter(matches);
-  const resultCount = projects.filter(matches).length;
+  const resultCount = primaryCaseStudies.filter(matches).length;
   return (
     <div className="engineering-library">
       <header className="container library-intro">
@@ -38,7 +37,7 @@ export default function Projects() {
           <div role="group" aria-label="Filter projects by category">
             {[
               "All",
-              ...new Set(projects.map((project) => project.category)),
+              ...new Set(primaryCaseStudies.map((project) => project.category)),
             ].map((item) => (
               <button
                 type="button"
@@ -62,7 +61,9 @@ export default function Projects() {
             >
               {[
                 "All",
-                ...new Set(projects.flatMap((project) => project.stack)),
+                ...new Set(
+                  primaryCaseStudies.flatMap((project) => project.stack),
+                ),
               ].map((item) => (
                 <option key={item} value={item}>
                   {item === "All" ? "All technologies" : item}
@@ -133,24 +134,26 @@ export default function Projects() {
           </div>
         </section>
       )}
-      {!!filteredAdditional.length && (
+      {!!additionalWork.length && (
         <section
           className="container library-section"
           aria-labelledby="additional-work"
         >
-          <div className="library-heading">
-            <h2 id="additional-work">Additional Engineering Work</h2>
+          <details className="additional-work-disclosure">
+            <summary id="additional-work">
+              Additional Engineering Work ({additionalWork.length} studies)
+            </summary>
             <p>
               Selected backend studies from previous team engineering work.
               These are separate from Trovix-owned products and direct company
-              engagements.
+              engagements, and are outside the primary showcase filters.
             </p>
-          </div>
-          <div className="projects-grid additional-work-grid">
-            {filteredAdditional.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
+            <div className="projects-grid additional-work-grid">
+              {additionalWork.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
+          </details>
         </section>
       )}
       <section

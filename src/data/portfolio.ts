@@ -31,6 +31,8 @@ export interface Project {
   implementedOutcomes?: string[];
   diagram?: {
     title: string;
+    src?: string;
+    alt?: string;
     layers: { title: string; detail: string }[];
     caption: string;
   };
@@ -67,6 +69,7 @@ export interface Project {
   imageKind?: "illustration" | "screenshot";
   imageCaption?: string;
   overview?: string;
+  businessContext?: string;
   accent: string;
   results?: string[];
   client?: string;
@@ -84,7 +87,7 @@ export interface Project {
 const approvedEntries: Project[] = [
   {
     slug: "school-management-platform",
-    title: "Trovix Campus",
+    title: "Trovix Campus — AI-Powered School Management Platform",
     cardSummary:
       "School teams need connected student, academic and fee records. A tenant-aware platform brings administration, family access and communication into a shared workflow.",
     cardCapabilities: [
@@ -122,6 +125,8 @@ const approvedEntries: Project[] = [
     status: "Web platform with companion mobile app",
     description:
       "An AI-powered school management platform connecting academic, administrative, financial and communication workflows across web and mobile.",
+    businessContext:
+      "Education operations for schools coordinating administration, teaching, fees and family communication.",
     overview:
       "Trovix Campus is an independent SaaS product under Trovix LLP. It brings admissions, student and parent records, staff administration, attendance, fees and school communication into a shared platform with school-level administration and permission-aware access.",
     challenge:
@@ -182,6 +187,8 @@ const approvedEntries: Project[] = [
       "The implementation includes automated tests for financial workflows, access controls, assistant tools and module boundaries, with database-backed release checks. This describes engineering validation; current school configuration and end-to-end workflows should be reviewed in a demonstration.",
     diagram: {
       title: "How school workflows connect",
+      src: "/images/architecture/school-management-platform.svg",
+      alt: "Web and mobile clients connect through school permissions to a modular monolith and PostgreSQL",
       layers: [
         {
           title: "Web and mobile",
@@ -219,13 +226,465 @@ const approvedEntries: Project[] = [
     imageKind: "screenshot",
     imageAlt:
       "Actual Trovix Campus dashboard components showing synthetic student, staff and attendance summaries",
-    imageCaption:
-      "Actual Campus components rendered with synthetic demo data. This is a component preview, not a live school deployment.",
+    imageCaption: "",
     accent: "gold",
     liveUrl: "https://campus.trovixtech.com/",
     publication: "approved",
     approval: {
       approvedBy: "Website owner - owned-product brief",
+      approvedAt: "2026-12-06",
+      publicContentApproved: true,
+    },
+  },
+  {
+    slug: "crm-marketing-automation",
+    title: "Multi-Tenant CRM & Marketing Automation Platform",
+    category: "CRM & Marketing Automation",
+    type: "Team Project",
+    section: "experience",
+    engagementType: "Independent Contract Experience",
+    displayOrder: 2,
+    status: "Selected engineering experience",
+    description:
+      "A multi-tenant CRM and marketing platform connecting agency workspaces, customer communication, visual workflows and usage-based billing.",
+    businessContext:
+      "Agencies and service businesses managing customer relationships, communication and recurring automation across multiple accounts.",
+    overview:
+      "A multi-tenant SaaS platform brings agency and sub-account operations into one workspace. Customer records, shared communication, campaign automation and usage-based billing support connected business processes while preserving account boundaries.",
+    cardSummary:
+      "Agency teams need connected customer records, communication and repeatable follow-ups. A multi-tenant workspace combines CRM, visual automation and usage-based billing.",
+    cardCapabilities: [
+      "Multi-tenant SaaS",
+      "Visual workflows",
+      "Usage-based billing",
+    ],
+    challenge:
+      "Agencies and businesses need to manage multiple customer accounts, automate repetitive communication workflows and control usage-based service costs without relying on disconnected applications.",
+    solution:
+      "A multi-tenant application connects customer records, shared communication, visual automation and usage-based billing. Agency and sub-account workspaces organize operational responsibilities.",
+    features: [
+      "Agency and sub-account administration with customer and lead management",
+      "Visual workflow automation with conditions, scheduled actions and retries",
+      "Shared inbox and WhatsApp, email and SMS integration workflows",
+      "Campaign management and AI workflow integrations",
+      "Credit and wallet management with usage-based billing",
+      "Social publishing and reputation-management integration workflows",
+    ],
+    stack: [
+      "ASP.NET Core / .NET 10",
+      "React 19",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "AWS",
+      "Hangfire",
+      "SignalR",
+      "React Flow",
+      "Docker",
+    ],
+    architecture:
+      "Modular SaaS architecture and hierarchical tenant boundaries use PostgreSQL Row-Level Security. Persistent workflows retain execution state across scheduled waits and retries. Background processing coordinates external work. Transactional credit reservations are settled or released according to task outcomes.",
+    responsibilities: [],
+    deliveryNote:
+      "Previous independent contract engineering experience of Trovix’s technical leadership. Delivered within a team engagement; this was not a direct Trovix LLP client contract.",
+    implementedOutcomes: [
+      "Agency and sub-account workflows connect customer records with shared communication.",
+      "Persistent workflow execution supports conditions, scheduled waits and retries.",
+      "Credit reservation, settlement and release support usage-based accounting.",
+    ],
+    relatedServices: [
+      "saas-development",
+      "sales-management-software",
+      "business-automation",
+      "ai-integration",
+      "whatsapp-business-platform",
+      "custom-software-development",
+    ],
+    validation:
+      "The engineering narrative is supported by implementation review. Production adoption, performance and measured business improvements are not asserted.",
+    conceptualImage: {
+      src: "/images/editorial/crm-automation-800.webp",
+      srcSet:
+        "/images/editorial/crm-automation-400.webp 400w, /images/editorial/crm-automation-800.webp 800w, /images/editorial/crm-automation-1600.webp 1600w",
+      alt: "Conceptual illustration of customer intake, branching workflows, communication and follow-up",
+      caption:
+        "AI-generated conceptual illustration. Not an application screenshot, customer environment or deployment diagram.",
+    },
+    image: "/images/editorial/crm-automation-1600.webp",
+    imageKind: "illustration",
+    imageAlt:
+      "Conceptual illustration of customer intake, branching workflows, communication and follow-up",
+    imageCaption:
+      "AI-generated conceptual illustration. Not an application screenshot, customer environment or deployment diagram.",
+    accent: "gold",
+    diagram: {
+      title: "Tenant-aware workflows and communication",
+      src: "/images/architecture/crm-marketing-automation.svg",
+      alt: "Tenant-aware workflows and communication",
+      layers: [
+        {
+          title: "Agency and sub-account workspace",
+          detail: "Customer records / inbox / visual workflow editor",
+        },
+        {
+          title: "Tenant-aware application services",
+          detail: "Account context / access rules / workflow execution",
+        },
+        {
+          title: "Background processing and adapters",
+          detail:
+            "Scheduled waits / retries / communication / usage accounting",
+        },
+        {
+          title: "Data and execution state",
+          detail:
+            "PostgreSQL tenant policies / Redis / persisted workflow state",
+        },
+      ],
+      caption:
+        "Logical relationships between application responsibilities. This illustration does not describe a production deployment topology.",
+    },
+    publication: "approved",
+    approval: {
+      approvedBy: "Website owner — anonymized publication instruction",
+      approvedAt: "2026-12-06",
+      publicContentApproved: true,
+    },
+  },
+  {
+    slug: "ai-business-communication",
+    title: "AI-Powered Business Communication Platform",
+    category: "AI & Business Communication",
+    type: "Team Project",
+    section: "experience",
+    engagementType: "Previous Professional Experience",
+    displayOrder: 3,
+    status: "Selected engineering experience",
+    description:
+      "A communication platform connecting browser telephony, external AI services, lead ingestion and customer workflows with human handoff.",
+    businessContext:
+      "Sales and support operations coordinating customer calls, incoming leads and automated communication with a human escalation path.",
+    overview:
+      "A business communication platform connects browser calling, lead intake and customer conversation workflows. External AI services support automated replies and agent interactions, with application-managed conversation state and handoff to a person when needed.",
+    cardSummary:
+      "Sales and support teams need calls, lead intake and follow-ups in one flow. Browser telephony and external AI integrations connect communication with customer records and human handoff.",
+    cardCapabilities: [
+      "SIP / WebRTC",
+      "AI and human handoff",
+      "Lead-source integrations",
+    ],
+    challenge:
+      "Sales and support teams need to manage calls, capture leads from multiple sources, automate follow-ups and coordinate customer communication while preserving human support.",
+    solution:
+      "A connected application combines browser telephony, customer conversation state, lead ingestion and automated communication workflows, with external AI services and a human handoff path.",
+    features: [
+      "SIP/WebRTC browser calling with call lifecycle, transfer and conference controls",
+      "External AI agent and LLM conversation integration with human handoff",
+      "WhatsApp campaigns and interactive WhatsApp Flows",
+      "Real-time communication updates",
+      "Lead ingestion from websites, advertising and synchronized Google Sheets",
+      "Payment and subscription workflows",
+    ],
+    stack: [
+      "ASP.NET Core / .NET 8",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "SIP",
+      "WebRTC",
+      "Hangfire",
+      "External LLM APIs",
+      "WhatsApp Business API",
+      "AWS",
+    ],
+    architecture:
+      "SIP signaling is separate from WebRTC media communication. Application services persist conversation context, configure AI workflows and coordinate provider calls and human escalation. Lead ingestion maps advertising, website and spreadsheet data into CRM records. Webhooks and payment verification connect external outcomes to application workflows.",
+    responsibilities: [],
+    deliveryNote:
+      "Previous team engineering experience of Trovix’s technical leadership. This study describes professional experience; it does not represent a direct Trovix LLP client contract or Trovix ownership of the platform.",
+    implementedOutcomes: [
+      "Browser call lifecycle and communication state are connected to customer workflows.",
+      "Persisted conversation context supports external AI integration and human handoff.",
+      "Lead adapters bring website, advertising and spreadsheet submissions into CRM records.",
+    ],
+    relatedServices: [
+      "ai-integration",
+      "sales-management-software",
+      "business-automation",
+      "whatsapp-business-platform",
+      "meta-lead-ads",
+      "web-application-development",
+    ],
+    validation:
+      "The engineering narrative is supported by implementation review. Production adoption, performance and measured business improvements are not asserted.",
+    conceptualImage: {
+      src: "/images/editorial/business-communication-800.webp",
+      srcSet:
+        "/images/editorial/business-communication-400.webp 400w, /images/editorial/business-communication-800.webp 800w, /images/editorial/business-communication-1600.webp 1600w",
+      alt: "Conceptual illustration of a voice conversation branching to human support and customer records",
+      caption:
+        "AI-generated conceptual illustration. Not an application screenshot, customer environment or deployment diagram.",
+    },
+    image: "/images/editorial/business-communication-1600.webp",
+    imageKind: "illustration",
+    imageAlt:
+      "Conceptual illustration of a voice conversation branching to human support and customer records",
+    imageCaption:
+      "AI-generated conceptual illustration. Not an application screenshot, customer environment or deployment diagram.",
+    accent: "gold",
+    diagram: {
+      title: "Communication, conversation state and handoff",
+      src: "/images/architecture/ai-business-communication.svg",
+      alt: "Communication, conversation state and handoff",
+      layers: [
+        {
+          title: "Business communication workspace",
+          detail:
+            "Browser call controls / customer conversation / human handoff",
+        },
+        {
+          title: "Application coordination",
+          detail: "Conversation state / lead intake / AI service orchestration",
+        },
+        {
+          title: "External communication adapters",
+          detail: "SIP signaling / WebRTC media / LLM APIs / messaging",
+        },
+        {
+          title: "Customer and background workflows",
+          detail: "PostgreSQL records / scheduled work / provider callbacks",
+        },
+      ],
+      caption:
+        "Logical relationships between application responsibilities. This illustration does not describe a production deployment topology.",
+    },
+    publication: "approved",
+    approval: {
+      approvedBy: "Website owner — anonymized publication instruction",
+      approvedAt: "2026-12-06",
+      publicContentApproved: true,
+    },
+  },
+  {
+    slug: "crm-cloud-telephony",
+    title: "CRM & Cloud Telephony Platform",
+    category: "CRM & Cloud Telephony",
+    type: "Team Project",
+    section: "experience",
+    engagementType: "Previous Professional Experience",
+    displayOrder: 4,
+    status: "Selected engineering experience",
+    description:
+      "An integrated CRM and cloud telephony platform connecting customer records, outbound calling, scheduled campaigns and invoice workflows.",
+    businessContext:
+      "Sales teams managing customer relationships, outbound outreach and communication history alongside imports, invoices and payments.",
+    overview:
+      "An integrated CRM workspace connects customer records to cloud calling and scheduled outreach. Communication history, configurable imports and invoice workflows help teams coordinate the work surrounding each customer interaction.",
+    cardSummary:
+      "Sales outreach depends on useful customer context. A CRM workspace links calling controls, scheduled campaigns, contact imports and invoice workflows.",
+    cardCapabilities: [
+      "Cloud calling",
+      "Scheduled campaigns",
+      "Contact and invoice workflows",
+    ],
+    challenge:
+      "Sales teams require centralized customer records, outbound calling, communication history, automated campaigns and payment-related business workflows.",
+    solution:
+      "An integrated CRM and communication application connects customer engagement, calling operations, scheduled campaigns, imports and invoice workflows.",
+    features: [
+      "Customer/contact management and communication history",
+      "Browser calling, outbound campaigns, power dialer workflows, conferences and transfers",
+      "SMS/MMS and email integration",
+      "Automated drip campaigns and scheduled processing",
+      "Bulk contact import with field mapping",
+      "Payment and invoice workflows",
+    ],
+    stack: [
+      "ASP.NET Core / .NET 6",
+      "React",
+      "TypeScript",
+      "SQL Server",
+      "Entity Framework Core",
+      "Twilio",
+      "SignalR",
+      "Hangfire",
+      "WebRTC",
+    ],
+    architecture:
+      "Cloud telephony integration links browser and provider call events with application state. Real-time updates keep the workspace informed, while scheduled background processing coordinates campaigns and follow-ups. Layered APIs organize CRM data access, configurable imports and third-party payment operations.",
+    responsibilities: [],
+    deliveryNote:
+      "Previous team engineering experience of Trovix’s technical leadership. This study describes professional experience; it does not represent a direct Trovix LLP client contract or Trovix ownership of the platform.",
+    implementedOutcomes: [
+      "Customer records and call controls share a connected application workflow.",
+      "Scheduled campaign processing supports planned outreach and follow-ups.",
+      "Configurable field mapping supports bulk contact imports and skipped-record handling.",
+    ],
+    relatedServices: [
+      "sales-management-software",
+      "business-automation",
+      "custom-software-development",
+      "web-application-development",
+    ],
+    validation:
+      "The engineering narrative is supported by implementation review. Production adoption, performance and measured business improvements are not asserted.",
+    conceptualImage: {
+      src: "/images/editorial/cloud-telephony-800.webp",
+      srcSet:
+        "/images/editorial/cloud-telephony-400.webp 400w, /images/editorial/cloud-telephony-800.webp 800w, /images/editorial/cloud-telephony-1600.webp 1600w",
+      alt: "Conceptual illustration of customer records, a cloud exchange and business calling",
+      caption:
+        "AI-generated conceptual illustration. Not an application screenshot, customer environment or deployment diagram.",
+    },
+    image: "/images/editorial/cloud-telephony-1600.webp",
+    imageKind: "illustration",
+    imageAlt:
+      "Conceptual illustration of customer records, a cloud exchange and business calling",
+    imageCaption:
+      "AI-generated conceptual illustration. Not an application screenshot, customer environment or deployment diagram.",
+    accent: "gold",
+    diagram: {
+      title: "Customer records and cloud calling",
+      src: "/images/architecture/crm-cloud-telephony.svg",
+      alt: "Customer records and cloud calling",
+      layers: [
+        {
+          title: "Sales workspace",
+          detail: "Customer records / calling controls / campaign management",
+        },
+        {
+          title: "Layered application APIs",
+          detail: "CRM operations / imports / invoices / call event handling",
+        },
+        {
+          title: "Integration and background processing",
+          detail:
+            "Telephony adapters / real-time updates / scheduled campaigns",
+        },
+        {
+          title: "Data and external services",
+          detail: "SQL Server / cloud telephony / messaging / payments",
+        },
+      ],
+      caption:
+        "Logical relationships between application responsibilities. This illustration does not describe a production deployment topology.",
+    },
+    publication: "approved",
+    approval: {
+      approvedBy: "Website owner — anonymized publication instruction",
+      approvedAt: "2026-12-06",
+      publicContentApproved: true,
+    },
+  },
+  {
+    slug: "enterprise-hr-management",
+    title: "Microservices-Based Enterprise HR Management Platform",
+    category: "Enterprise HR & Microservices",
+    type: "Team Project",
+    section: "experience",
+    engagementType: "Enterprise Engineering Experience",
+    displayOrder: 5,
+    status: "Selected engineering experience",
+    description:
+      "An enterprise HR platform with microservices-oriented API boundaries for employee operations, recruitment, payroll, approvals and notifications.",
+    businessContext:
+      "Enterprise workforce operations spanning employee and manager self-service, recruitment, payroll and internal approvals.",
+    overview:
+      "An enterprise HR management platform separates employee, manager, recruitment, payroll and notification responsibilities across ASP.NET Core API applications. Web workspaces and asynchronous messaging connect everyday people operations without treating every business concern as one application layer.",
+    cardSummary:
+      "Enterprise HR spans employee records, recruitment, payroll and approvals. Separate API applications and asynchronous messaging organize these responsibilities across connected workspaces.",
+    cardCapabilities: [
+      "Service boundaries",
+      "Asynchronous messaging",
+      "Recruitment and HR workflows",
+    ],
+    challenge:
+      "Organizations need to coordinate employee operations, recruitment, payroll, timesheets and approvals with clearly separated business responsibilities.",
+    solution:
+      "An enterprise HR application connects employee and manager workspaces to separate service applications and asynchronous communication patterns.",
+    features: [
+      "Employee and manager self-service",
+      "Employee and organizational administration",
+      "Recruitment, candidate evaluation and interview scheduling",
+      "Weekly timesheets, reimbursement requests and managerial approvals",
+      "Payroll management, notifications, roles and permissions",
+    ],
+    stack: [
+      "ASP.NET Core",
+      ".NET 8",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "SQL Server",
+      "Entity Framework Core",
+      "RabbitMQ",
+      "MassTransit",
+      "Redis",
+      "Azure Blob Storage",
+      "Docker",
+    ],
+    architecture:
+      "The audited solution contains six ASP.NET Core API applications: a central HRMS/gateway layer plus employee, manager, recruitment, payroll and notification applications. RabbitMQ/MassTransit supports asynchronous communication. Redis supports session and permission context. Shared data-access components are present; independent deployment, scaling and database-per-service are not established.",
+    responsibilities: [],
+    deliveryNote:
+      "Previous team engineering experience of Trovix’s technical leadership. This study describes professional experience; it does not represent a direct Trovix LLP client contract or Trovix ownership of the platform.",
+    implementedOutcomes: [
+      "Separate API applications establish boundaries for employee, manager, recruitment, payroll and notification responsibilities.",
+      "Recruitment, weekly timesheet aggregation and reimbursement approval workflows are implemented.",
+      "RabbitMQ and MassTransit provide asynchronous communication between application responsibilities.",
+    ],
+    relatedServices: [
+      "enterprise-application-development",
+      "microservices-development",
+      "business-automation",
+      "custom-software-development",
+      "web-application-development",
+    ],
+    validation:
+      "The described service boundaries and selected workflows are supported by implementation review. Later feature completion is owner-reported and has not been independently reviewed. No production performance or deployment topology is asserted.",
+    conceptualImage: {
+      src: "/images/editorial/enterprise-hr-800.webp",
+      srcSet:
+        "/images/editorial/enterprise-hr-400.webp 400w, /images/editorial/enterprise-hr-800.webp 800w, /images/editorial/enterprise-hr-1600.webp 1600w",
+      alt: "Conceptual illustration of enterprise departments connected through a message-routing channel",
+      caption:
+        "AI-generated conceptual illustration. Not an application screenshot, customer environment or deployment diagram.",
+    },
+    image: "/images/editorial/enterprise-hr-1600.webp",
+    imageKind: "illustration",
+    imageAlt:
+      "Conceptual illustration of enterprise departments connected through a message-routing channel",
+    imageCaption:
+      "AI-generated conceptual illustration. Not an application screenshot, customer environment or deployment diagram.",
+    accent: "gold",
+    diagram: {
+      title: "HR service boundaries and asynchronous messaging",
+      src: "/images/architecture/enterprise-hr-management.svg",
+      alt: "HR service boundaries and asynchronous messaging",
+      layers: [
+        {
+          title: "Employee and manager workspaces",
+          detail: "Next.js / React / TypeScript",
+        },
+        {
+          title: "Central API and business API applications",
+          detail: "Employee / manager / recruitment / payroll / notifications",
+        },
+        {
+          title: "Asynchronous communication",
+          detail: "RabbitMQ / MassTransit",
+        },
+        {
+          title: "Shared infrastructure and data access",
+          detail: "SQL Server / Redis / authorized object-storage adapters",
+        },
+      ],
+      caption:
+        "Logical application boundaries and messaging. Shared data access is present; independent deployment, independent scaling and a database per service are not established.",
+    },
+    publication: "approved",
+    approval: {
+      approvedBy: "Website owner — anonymized publication instruction",
       approvedAt: "2026-12-06",
       publicContentApproved: true,
     },
@@ -345,6 +804,10 @@ export const isPublicProject = (project: Project) =>
 export const projects = approvedEntries
   .filter(isPublicProject)
   .sort((a, b) => (a.displayOrder ?? 100) - (b.displayOrder ?? 100));
+export const primaryCaseStudies = projects.filter(
+  (project) =>
+    project.section === "product" || project.section === "experience",
+);
 export const products = projects.filter(
   (project) => project.section === "product",
 );

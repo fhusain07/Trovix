@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 580" role="img" aria-labelledby="title desc">
+  <title id="title">HR service boundaries and asynchronous messaging</title>
+  <desc id="desc">Next.js employee and manager workspaces connect to a central API and five business API applications: employee, manager, recruitment, payroll and notifications. Application responsibilities use shared data access and RabbitMQ with MassTransit for asynchronous communication. Data access does not pass through the message broker. Independent deployment and a database per service are not established.</desc>
+  <rect width="880" height="580" rx="12" fill="#101114"/>
+  <g stroke="#D4AF37" stroke-width="2" fill="none">
+    <path d="M440 120v56m-6-8 6 8 6-8"/>
+    <path d="M440 268v42H226v50m-6-8 6 8 6-8M440 310h214v50m-6-8 6 8 6-8"/>
+  </g>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="24" y="28" width="832" height="92" rx="8" fill="#24252B" stroke="#A88A36"/>
+    <text x="440" y="62" fill="#F8F9FA" font-size="22" font-weight="bold">Employee and manager workspaces</text>
+    <text x="440" y="93" fill="#D4D5DB" font-size="18">Next.js / React / TypeScript</text>
+    <rect x="24" y="176" width="832" height="92" rx="8" fill="#24252B" stroke="#A88A36"/>
+    <text x="440" y="210" fill="#F8F9FA" font-size="22" font-weight="bold">Central API and business API applications</text>
+    <text x="440" y="241" fill="#D4D5DB" font-size="18">Employee / manager / recruitment / payroll / notifications</text>
+    <rect x="24" y="360" width="404" height="140" rx="8" fill="#24252B" stroke="#A88A36"/>
+    <text x="226" y="398" fill="#F8F9FA" font-size="22" font-weight="bold">Shared data and infrastructure</text>
+    <text x="226" y="436" fill="#D4D5DB" font-size="18">SQL Server / Redis</text>
+    <text x="226" y="466" fill="#D4D5DB" font-size="18">Authorized object-storage adapters</text>
+    <rect x="452" y="360" width="404" height="140" rx="8" fill="#24252B" stroke="#A88A36"/>
+    <text x="654" y="398" fill="#F8F9FA" font-size="22" font-weight="bold">Asynchronous communication</text>
+    <text x="654" y="436" fill="#D4D5DB" font-size="18">RabbitMQ / MassTransit</text>
+    <text x="654" y="466" fill="#D4D5DB" font-size="18">Application events and consumers</text>
+    <text x="440" y="550" fill="#D4D5DB" font-size="17">Logical boundaries; independent deployment and a database per service are not asserted.</text>
+  </g>
+</svg>

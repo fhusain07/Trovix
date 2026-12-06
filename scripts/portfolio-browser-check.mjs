@@ -3,6 +3,7 @@ import { mkdir, writeFile, readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { retiredPaths } from "../src/data/routePolicy.ts";
+import { primaryCaseStudies, projects } from "../src/data/portfolio.ts";
 
 const require = createRequire(import.meta.url);
 const {
@@ -29,6 +30,9 @@ const routes = [
   "/products",
   "/case-studies",
   "/case-studies/school-management-platform",
+  ...primaryCaseStudies
+    .filter((project) => project.section === "experience")
+    .map((project) => `/case-studies/${project.slug}`),
   "/case-studies/product-catalogue-backend",
   "/case-studies/membership-workout-backend",
   "/technologies",
@@ -66,6 +70,9 @@ try {
           "/products",
           "/case-studies",
           "/case-studies/school-management-platform",
+          ...primaryCaseStudies.map(
+            (project) => `/case-studies/${project.slug}`,
+          ),
           "/",
         ].includes(path)
       ) {
@@ -76,7 +83,7 @@ try {
               ? "home"
               : path === "/case-studies"
                 ? "case-studies"
-                : "campus-case-study";
+                : path.split("/").at(-1);
         await page.screenshot({
           path: resolve(
             directory,
@@ -98,6 +105,9 @@ try {
       "/products",
       "/case-studies",
       "/case-studies/school-management-platform",
+      ...primaryCaseStudies
+        .filter((project) => project.section === "experience")
+        .map((project) => `/case-studies/${project.slug}`),
       "/technologies",
       "/contact?project=school-management-platform",
     ]) {
@@ -125,16 +135,74 @@ try {
     }
   }
   await page.goto(base + "/case-studies");
+  assert.equal(await page.locator(".project-card:visible").count(), 5);
+  assert.equal(
+    await page.getByRole("status").innerText(),
+    "5 projects to explore",
+  );
+  for (const project of primaryCaseStudies)
+    assert.ok(
+      await page
+        .getByRole("heading", { name: project.title, exact: true })
+        .isVisible(),
+    );
+  for (const category of new Set(
+    primaryCaseStudies.map((project) => project.category),
+  )) {
+    await page.getByRole("button", { name: category, exact: true }).click();
+    assert.equal(
+      await page.locator(".project-card:visible").count(),
+      primaryCaseStudies.filter((project) => project.category === category)
+        .length,
+    );
+  }
+  await page.getByRole("button", { name: "All projects", exact: true }).click();
+  for (const technology of ["React", "SQL Server", "RabbitMQ", "PostgreSQL"]) {
+    await page
+      .getByLabel("Technology", { exact: true })
+      .selectOption(technology);
+    assert.equal(
+      await page.locator(".project-card:visible").count(),
+      primaryCaseStudies.filter((project) => project.stack.includes(technology))
+        .length,
+    );
+  }
   await page
-    .getByRole("button", { name: "Backend Development", exact: true })
+    .getByRole("button", { name: "CRM & Cloud Telephony", exact: true })
     .click();
-  assert.equal(await page.locator(".project-card").count(), 2);
-  await page.getByLabel("Technology", { exact: true }).selectOption("React");
+  await page.getByLabel("Technology", { exact: true }).selectOption("RabbitMQ");
   await page
     .getByRole("heading", { name: "No projects match these filters." })
     .waitFor();
   await page.getByRole("button", { name: "Clear filters" }).click();
-  assert.equal(await page.locator(".project-card").count(), 3);
+  assert.equal(await page.locator(".project-card:visible").count(), 5);
+  await page.locator(".additional-work-disclosure summary").click();
+  assert.equal(
+    await page
+      .locator(".additional-work-disclosure .project-card:visible")
+      .count(),
+    2,
+  );
+  assert.equal(
+    await page.getByRole("status").innerText(),
+    "5 projects to explore",
+  );
+  await page.locator(".additional-work-disclosure summary").click();
+  for (const project of primaryCaseStudies) {
+    await page.goto(base + `/case-studies/${project.slug}`);
+    assert.ok(await page.locator(".architecture-svg").isVisible());
+    await page
+      .getByRole("link", { name: "Discuss a Similar Project", exact: true })
+      .last()
+      .click();
+    await page.waitForURL(`**/contact?project=${project.slug}`);
+    assert.ok(
+      (await page.getByLabel("Project description *").inputValue()).includes(
+        project.title,
+      ),
+    );
+  }
+  await page.goto(base + "/case-studies");
   await page.reload();
   await page.keyboard.press("Tab");
   assert.ok(
@@ -195,6 +263,9 @@ try {
     "/school-management-platform",
     "/product-catalogue-backend",
     "/membership-workout-backend",
+    ...primaryCaseStudies
+      .filter((project) => project.section === "experience")
+      .map((project) => "/" + project.slug),
   ]) {
     const legacy = await context.request.get(
       base + "/portfolio" + suffix + "?source=legacy",
@@ -242,13 +313,7 @@ try {
   await page.waitForURL(base + "/");
   for (const path of retiredPaths)
     assert.equal((await context.request.get(base + path)).status(), 410, path);
-  for (const path of [
-    "/__review/portfolio",
-    "/case-studies/crm-marketing-automation",
-    "/case-studies/ai-business-communication",
-    "/case-studies/crm-cloud-telephony",
-    "/case-studies/enterprise-hr-management",
-  ])
+  for (const path of ["/__review/portfolio"])
     assert.equal((await context.request.get(base + path)).status(), 404, path);
   const noJs = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await noJs.newPage();
@@ -256,11 +321,17 @@ try {
     "/products",
     "/case-studies",
     "/case-studies/school-management-platform",
+    ...primaryCaseStudies
+      .filter((project) => project.section === "experience")
+      .map((project) => `/case-studies/${project.slug}`),
   ]) {
     await staticPage.goto(base + path);
     assert.equal(await staticPage.locator("h1").count(), 1);
+    const project = projects.find((item) => path.endsWith("/" + item.slug));
     assert.ok(
-      (await staticPage.locator("body").innerText()).includes("Trovix Campus"),
+      (await staticPage.locator("body").innerText()).includes(
+        project?.title ?? "Trovix Campus",
+      ),
     );
   }
   await noJs.close();

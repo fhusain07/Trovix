@@ -1,5 +1,5 @@
 import { site, services } from "./site";
-import { projects, products } from "./portfolio";
+import { projects, products, primaryCaseStudies } from "./portfolio";
 import { retiredPaths, legacyCaseStudyRedirect } from "./routePolicy";
 import { logoAssets } from "@/theme/logoAssets";
 export interface PageMetadata {
@@ -161,13 +161,15 @@ export function getPageMetadata(pathname: string): PageMetadata {
         ? "/images/editorial/campus-ecosystem-social.webp"
         : canonicalPath === "/campus" || project?.section === "product"
           ? "/images/campus/social-card.png"
-          : "/branding/company/og-light.jpg"),
+          : (project?.conceptualImage?.src ??
+            "/branding/company/og-light.jpg")),
     imageAlt:
       canonicalPath === "/products"
         ? "Conceptual illustration of connected school operations for Trovix Campus"
         : canonicalPath === "/campus" || project?.section === "product"
           ? "Trovix Campus — school records, attendance and fees. Connected."
-          : "Trovix — custom software, SaaS and automation.",
+          : (project?.conceptualImage?.alt ??
+            "Trovix — custom software, SaaS and automation."),
   };
 }
 export function getStructuredData(pathname: string) {
@@ -201,16 +203,17 @@ export function getStructuredData(pathname: string) {
       url: site.url + path,
       mainEntity: {
         "@type": "ItemList",
-        itemListElement: (path === "/products" ? products : projects).map(
-          (item, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
-            name: item.title,
-            url:
-              site.url +
-              (path === "/products" ? "/campus" : "/case-studies/" + item.slug),
-          }),
-        ),
+        itemListElement: (path === "/products"
+          ? products
+          : primaryCaseStudies
+        ).map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.title,
+          url:
+            site.url +
+            (path === "/products" ? "/campus" : "/case-studies/" + item.slug),
+        })),
       },
     });
   if (path === "/campus")

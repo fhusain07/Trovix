@@ -302,6 +302,22 @@
 .logical-architecture h3 {
   margin-top: 0;
 }
+.architecture-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 1rem;
+  border-radius: 0.5rem;
+}
+.additional-work-disclosure summary {
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding-block: 1rem;
+}
+.additional-work-disclosure > p {
+  margin-bottom: 1.5rem;
+}
 .logical-architecture ol {
   list-style: none;
   padding: 0;
